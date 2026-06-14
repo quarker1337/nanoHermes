@@ -1493,9 +1493,13 @@ def _make_tui_argv(tui_dir: Path, tui_dev: bool) -> tuple[list[str], Path]:
         path = shutil.which(bin)
         if not path and bin == "node":
             try:
-                from hermes_cli.dep_ensure import ensure_dependency
+                from hermes_cli.dep_ensure import _managed_node_binary, ensure_dependency
                 if ensure_dependency("node"):
                     path = shutil.which("node")
+                    if not path:
+                        managed_node = _managed_node_binary()
+                        if managed_node is not None:
+                            path = str(managed_node)
             except Exception:
                 pass
         if not path:

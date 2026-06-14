@@ -25,8 +25,56 @@ from pathlib import Path
 
 _IS_WINDOWS = platform.system() == "Windows"
 
+def _resolved_hermes_home() -> Path:
+    """Return the active Hermes home without assuming a source checkout."""
+    env_home = os.environ.get("HERMES_HOME")
+    if env_home:
+        return Path(env_home).expanduser()
+    try:
+        from hermes_runtime.hermes_constants import get_hermes_home
+
+        return get_hermes_home()
+    except Exception:
+        return Path.home() / ".hermes"
+
+
+def _managed_node_bin_dir(home: Path | None = None) -> Path:
+    home = home or _resolved_hermes_home()
+    if _IS_WINDOWS:
+        return home / "node"
+    return home / "node" / "bin"
+
+
+def _managed_node_binary(home: Path | None = None) -> Path | None:
+    bin_dir = _managed_node_bin_dir(home)
+    candidates = ("node.exe", "node.cmd", "node") if _IS_WINDOWS else ("node",)
+    for name in candidates:
+        candidate = bin_dir / name
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+def _node_runtime_available() -> bool:
+    return shutil.which("node") is not None or _managed_node_binary() is not None
+
+
+def _activate_dependency_path(dep: str, home: Path | None = None) -> None:
+    """Expose Hermes-managed runtime bins to this Python process when present."""
+    if dep != "node":
+        return
+    if _managed_node_binary(home) is None:
+        return
+    bin_dir = _managed_node_bin_dir(home)
+    path_parts = [part for part in os.environ.get("PATH", "").split(os.pathsep) if part]
+    bin_dir_s = str(bin_dir)
+    if bin_dir_s not in path_parts:
+        path_parts.insert(0, bin_dir_s)
+        os.environ["PATH"] = os.pathsep.join(path_parts)
+
+
 _DEP_CHECKS = {
-    "node": lambda: shutil.which("node") is not None,
+    "node": _node_runtime_available,
     "browser": lambda: _browser_runtime_available(),
     "ripgrep": lambda: shutil.which("rg") is not None,
     "ffmpeg": lambda: shutil.which("ffmpeg") is not None,
@@ -182,6 +230,7 @@ def ensure_dependency(
                 os.environ["HERMES_HOME"] = old_home
 
     if not force and run_check():
+        _activate_dependency_path(dep, Path(home).expanduser() if home is not None else None)
         return True
 
     if respect_decline and _has_declined_prompt(dep):
@@ -235,6 +284,7 @@ def ensure_dependency(
     if result.returncode != 0:
         return False
 
+    _activate_dependency_path(dep, hermes_home)
     if check:
         return run_check()
     return True

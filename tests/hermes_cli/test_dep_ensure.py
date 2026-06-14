@@ -1,3 +1,4 @@
+import os
 from unittest.mock import patch
 
 
@@ -221,6 +222,49 @@ def test_has_hermes_agent_browser_legacy_node_modules_path(tmp_path):
     with patch("hermes_cli.dep_ensure._IS_WINDOWS", False), \
          patch("hermes_runtime.hermes_constants.get_hermes_home", return_value=tmp_path):
         assert _has_hermes_agent_browser() is True
+
+
+def test_node_dependency_check_finds_hermes_managed_node_and_prepends_path(tmp_path, monkeypatch):
+    """A package-installed Hermes-managed Node should satisfy node even when PATH misses it."""
+    from hermes_cli.dep_ensure import ensure_dependency
+
+    home = tmp_path / "home"
+    node = home / "node" / "bin" / "node"
+    node.parent.mkdir(parents=True)
+    node.write_text("#!/bin/sh\necho v22.0.0\n", encoding="utf-8")
+    node.chmod(0o755)
+    monkeypatch.setenv("PATH", "/usr/bin")
+
+    with patch("hermes_cli.dep_ensure.shutil.which", return_value=None):
+        assert ensure_dependency("node", interactive=False, home=home) is True
+
+    assert os.environ["PATH"].split(os.pathsep)[0] == str(node.parent)
+
+
+def test_ensure_dependency_accepts_managed_node_installed_by_script(tmp_path, monkeypatch):
+    """After install.sh creates $HERMES_HOME/node/bin/node, ensure_dependency succeeds."""
+    from hermes_cli.dep_ensure import ensure_dependency
+
+    home = tmp_path / "home"
+    script = tmp_path / "install.sh"
+    script.write_text("#!/bin/sh\n", encoding="utf-8")
+    monkeypatch.setenv("PATH", "/usr/bin")
+
+    def fake_run(cmd, env=None):
+        node = home / "node" / "bin" / "node"
+        node.parent.mkdir(parents=True)
+        node.write_text("#!/bin/sh\necho v22.0.0\n", encoding="utf-8")
+        node.chmod(0o755)
+        return type("R", (), {"returncode": 0})()
+
+    with patch("hermes_cli.dep_ensure.shutil.which", return_value=None), \
+         patch("hermes_cli.dep_ensure._find_install_script", return_value=(script, "bash")), \
+         patch("subprocess.run", side_effect=fake_run), \
+         patch("sys.stdin") as mock_stdin:
+        mock_stdin.isatty.return_value = False
+        assert ensure_dependency("node", interactive=False, home=home, force=True) is True
+
+    assert os.environ["PATH"].split(os.pathsep)[0] == str(home / "node" / "bin")
 
 
 def test_ensure_dependency_uses_powershell_on_windows(tmp_path):
