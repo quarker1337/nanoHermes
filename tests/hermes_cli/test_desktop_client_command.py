@@ -271,7 +271,7 @@ def test_desktop_default_launch_uses_prebuilt_app_without_npm(tmp_path, monkeypa
     assert launch_env["ELECTRON_DISABLE_SANDBOX"] == "1"
 
 
-def test_desktop_default_launch_pins_current_cli_for_local_backend(tmp_path, monkeypatch):
+def test_desktop_default_launch_pins_current_runtime_for_local_backend(tmp_path, monkeypatch):
     root = _make_desktop_tree(tmp_path)
     desktop_dir = root / "apps" / "desktop"
     monkeypatch.setattr(cli_main, "_desktop_workspace_root", lambda: root)
@@ -286,8 +286,9 @@ def test_desktop_default_launch_pins_current_cli_for_local_backend(tmp_path, mon
 
     assert rc == 0
     launch_env = mock_run.call_args.kwargs["env"]
+    assert launch_env["HERMES_DESKTOP_HERMES_ROOT"] == str(Path(cli_main.__file__).resolve().parents[1])
+    assert launch_env["HERMES_DESKTOP_PYTHON"] == sys.executable
     assert launch_env["HERMES_DESKTOP_HERMES"] == str(current_hermes.resolve())
-    assert "HERMES_DESKTOP_HERMES_ROOT" not in launch_env
     assert mock_run.call_args.kwargs["cwd"] == desktop_dir
 
 

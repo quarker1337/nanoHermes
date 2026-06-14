@@ -6681,21 +6681,45 @@ def _current_hermes_entrypoint() -> Optional[str]:
     return str(candidate)
 
 
+def _current_hermes_runtime_root() -> Optional[Path]:
+    """Return the source/import root for the currently running Hermes package."""
+    try:
+        root = Path(__file__).resolve().parents[1]
+    except (IndexError, OSError):
+        return None
+    if (root / "hermes_cli" / "main.py").exists():
+        return root
+    return None
+
+
 def _pin_current_hermes_backend_for_desktop(env: dict[str, str], args: argparse.Namespace) -> None:
-    """Pass the current NanoHermes CLI to local-capable packaged Desktop.
+    """Pass the current NanoHermes runtime to local-capable packaged Desktop.
+
+    Upstream Desktop resolves ``ACTIVE_HERMES_ROOT`` (``~/.hermes/hermes-agent``)
+    before it considers an existing ``hermes`` command.  NanoHermes package
+    installs often coexist with an older upstream active checkout, so merely
+    setting ``HERMES_DESKTOP_HERMES`` is not enough: Electron adopts the stale
+    active checkout and starts the wrong local gateway.  Pin both the current
+    import root and the current Python executable so the Desktop resolver takes
+    its explicit-root fast path first.
 
     ``desktop-client`` is intentionally remote-only, so keep its environment
-    free of local backend hints.  Local Desktop should, however, use the CLI that
-    launched it instead of falling through to the packaged app's bootstrap
-    installer when PATH does not contain a usable ``hermes`` command.
+    free of local backend hints.
     """
     if getattr(args, "desktop_client_mode", False):
         return
-    if env.get("HERMES_DESKTOP_HERMES") or env.get("HERMES_DESKTOP_HERMES_ROOT"):
+    if env.get("HERMES_DESKTOP_HERMES_ROOT"):
         return
-    command = _current_hermes_entrypoint()
-    if command:
-        env["HERMES_DESKTOP_HERMES"] = command
+
+    root = _current_hermes_runtime_root()
+    if root is not None:
+        env["HERMES_DESKTOP_HERMES_ROOT"] = str(root)
+        env.setdefault("HERMES_DESKTOP_PYTHON", sys.executable)
+
+    if not env.get("HERMES_DESKTOP_HERMES"):
+        command = _current_hermes_entrypoint()
+        if command:
+            env["HERMES_DESKTOP_HERMES"] = command
 
 
 def _print_desktop_package_hint() -> None:
