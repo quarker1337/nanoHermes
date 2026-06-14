@@ -108,6 +108,7 @@ def _write_registry_with_python_asset(
     destination: str = "python-site-packages/hermes_cli",
     sha256: str | None = None,
     members: dict[str, str] | None = None,
+    overwrite: bool | None = None,
 ) -> Path:
     repo = tmp_path / "repo"
     asset_dir = repo / "assets" / "python"
@@ -125,6 +126,16 @@ def _write_registry_with_python_asset(
         for member_name in sorted(archive_members):
             archive.add(payload_dir / member_name, arcname=member_name)
     actual_sha = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+
+    optional_asset: dict[str, object] = {
+        "type": "python_module_pack",
+        "source": "assets/python/dashboard-hermes-cli.tar.gz",
+        "format": "tar.gz",
+        "sha256": sha256 if sha256 is not None else actual_sha,
+        "destination": destination,
+    }
+    if overwrite is not None:
+        optional_asset["overwrite"] = overwrite
 
     registry = {
         "schema_version": 1,
@@ -144,15 +155,7 @@ def _write_registry_with_python_asset(
                     "python_packages": [],
                     "system_packages": [],
                     "npm_packages": ["dashboard-frontend"],
-                    "optional_assets": [
-                        {
-                            "type": "python_module_pack",
-                            "source": "assets/python/dashboard-hermes-cli.tar.gz",
-                            "format": "tar.gz",
-                            "sha256": sha256 if sha256 is not None else actual_sha,
-                            "destination": destination,
-                        }
-                    ],
+                    "optional_assets": [optional_asset],
                 },
                 "tools": {"toolsets": ["kanban"], "tools": []},
                 "permissions": {
@@ -756,6 +759,47 @@ def test_install_optional_python_asset_keeps_existing_site_package_files_by_defa
     assert (
         site_packages / "hermes_cli" / "dashboard_auth" / "new_file.py"
     ).read_text(encoding="utf-8") == "PACKAGED_DASHBOARD_AUTH=True\n"
+
+
+def test_install_optional_python_asset_overwrites_site_package_files_when_requested(tmp_path, monkeypatch, capsys):
+    source = _write_registry_with_python_asset(
+        tmp_path,
+        members={
+            "package.json": '{"name":"hermes-tui"}\n',
+            "tui_dist/entry.js": "console.log('packaged tui')\n",
+        },
+        overwrite=True,
+    )
+    home = tmp_path / "home"
+    site_packages = tmp_path / "venv" / "lib" / "python3.11" / "site-packages"
+    hermes_cli_dir = site_packages / "hermes_cli"
+    stale_entry = hermes_cli_dir / "tui_dist" / "entry.js"
+    stale_entry.parent.mkdir(parents=True)
+    stale_entry.write_text("console.log('stale tui')\n", encoding="utf-8")
+
+    class FakeSysConfig:
+        @staticmethod
+        def get_paths():
+            return {"purelib": str(site_packages)}
+
+    monkeypatch.setattr(pkg_cli, "sysconfig", FakeSysConfig, raising=False)
+
+    rc = pkg_cli.main([
+        "--home",
+        str(home),
+        "--source",
+        str(source),
+        "install",
+        "dashboard",
+        "--yes",
+        "--no-pip",
+    ])
+
+    captured = capsys.readouterr()
+    assert rc == 0
+    assert "2 files copied, 0 existing kept" in captured.out
+    assert stale_entry.read_text(encoding="utf-8") == "console.log('packaged tui')\n"
+    assert (hermes_cli_dir / "package.json").read_text(encoding="utf-8") == '{"name":"hermes-tui"}\n'
 
 
 def test_install_optional_python_asset_requires_site_package_subdir(tmp_path, monkeypatch, capsys):

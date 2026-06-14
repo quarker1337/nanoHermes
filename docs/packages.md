@@ -12,7 +12,7 @@ source .venv/bin/activate
 uv pip install 'git+https://github.com/quarker1337/nanoHermes.git@main'
 ```
 
-The current default registry has been smoke-tested with all 46 packages installed in a fresh venv/HERMES_HOME, including the explicit `browser-engine` runtime package.
+The current default registry has been smoke-tested with all 47 packages installed in a fresh venv/HERMES_HOME, including the explicit `browser-engine` runtime package.
 
 ## Command shape
 
@@ -66,6 +66,9 @@ hermes pkg install skills-agent-clis --yes
 
 # Dashboard/Kanban runtime plus matching Kanban skills
 hermes pkg install dashboard --yes
+
+# Prebuilt terminal UI runtime; then launch with `hermes --tui`
+hermes pkg install tui --yes
 
 # Browser automation Python tools + generic browser workflow skill (no local Chromium download)
 hermes pkg install browser --yes
