@@ -6640,6 +6640,64 @@ def _ensure_desktop_build_ref_env(env: dict[str, str]) -> None:
         env["GITHUB_REF_NAME"] = branch
 
 
+def _current_hermes_entrypoint() -> Optional[str]:
+    """Return the console-script path for the currently running ``hermes`` CLI.
+
+    Package-managed Electron builds resolve their Python backend inside the
+    Electron main process.  If the launch environment does not have ``hermes``
+    on PATH, upstream Desktop falls through to its first-launch bootstrap path
+    even though NanoHermes is already running from a perfectly good runtime
+    venv.  Pinning the exact console script used to launch ``hermes desktop``
+    lets the packaged app spawn the matching local gateway without relying on
+    PATH, while avoiding a broad ``shutil.which('hermes')`` fallback that could
+    accidentally select a different global install during tests or dev runs.
+    """
+    raw = str(sys.argv[0] or "").strip()
+    if not raw:
+        return None
+
+    argv0 = Path(raw).expanduser()
+    if argv0.name.lower() not in {"hermes", "hermes.exe", "hermes.cmd", "hermes.bat"}:
+        return None
+
+    has_path_separator = os.sep in raw or (os.altsep is not None and os.altsep in raw)
+    if argv0.is_absolute() or has_path_separator:
+        candidate = argv0
+    else:
+        resolved = shutil.which(argv0.name)
+        if not resolved:
+            return None
+        candidate = Path(resolved)
+
+    try:
+        candidate = candidate.resolve(strict=True)
+    except OSError:
+        return None
+
+    if not candidate.is_file():
+        return None
+    if sys.platform != "win32" and not os.access(candidate, os.X_OK):
+        return None
+    return str(candidate)
+
+
+def _pin_current_hermes_backend_for_desktop(env: dict[str, str], args: argparse.Namespace) -> None:
+    """Pass the current NanoHermes CLI to local-capable packaged Desktop.
+
+    ``desktop-client`` is intentionally remote-only, so keep its environment
+    free of local backend hints.  Local Desktop should, however, use the CLI that
+    launched it instead of falling through to the packaged app's bootstrap
+    installer when PATH does not contain a usable ``hermes`` command.
+    """
+    if getattr(args, "desktop_client_mode", False):
+        return
+    if env.get("HERMES_DESKTOP_HERMES") or env.get("HERMES_DESKTOP_HERMES_ROOT"):
+        return
+    command = _current_hermes_entrypoint()
+    if command:
+        env["HERMES_DESKTOP_HERMES"] = command
+
+
 def _print_desktop_package_hint() -> None:
     print("Desktop app is not installed in this NanoHermes base install.", file=sys.stderr)
     print("Local-capable app: hermes pkg install desktop --yes", file=sys.stderr)
@@ -6754,6 +6812,7 @@ def _configure_desktop_env(env: dict[str, str], args: argparse.Namespace) -> Non
         env["HERMES_DESKTOP_IGNORE_EXISTING"] = "1"
     if getattr(args, "hermes_root", None):
         env["HERMES_DESKTOP_HERMES_ROOT"] = str(Path(args.hermes_root).expanduser().resolve())
+    _pin_current_hermes_backend_for_desktop(env, args)
     if getattr(args, "cwd", None):
         env["HERMES_DESKTOP_CWD"] = str(Path(args.cwd).expanduser().resolve())
 

@@ -64,6 +64,14 @@ def _make_packaged_executable(root: Path, monkeypatch, platform: str = "linux") 
     return exe
 
 
+def _make_hermes_entrypoint(tmp_path: Path) -> Path:
+    exe = tmp_path / "bin" / "hermes"
+    exe.parent.mkdir(parents=True, exist_ok=True)
+    exe.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    exe.chmod(0o755)
+    return exe
+
+
 def test_desktop_client_install_without_remote_config_only_installs_package(tmp_path):
     user_data = tmp_path / "desktop-client-user-data"
 
@@ -153,6 +161,7 @@ def test_desktop_client_launch_loads_saved_remote_config_and_skips_local_bootstr
     assert launch_env["HERMES_DESKTOP_REMOTE_URL"] == "https://gateway.example.test/api"
     assert launch_env["HERMES_DESKTOP_REMOTE_TOKEN"] == "secret-token"
     assert "HERMES_DESKTOP_BOOT_FAKE" not in launch_env
+    assert "HERMES_DESKTOP_HERMES" not in launch_env
     assert "HERMES_DESKTOP_HERMES_ROOT" not in launch_env
 
 
@@ -260,6 +269,26 @@ def test_desktop_default_launch_uses_prebuilt_app_without_npm(tmp_path, monkeypa
     assert mock_run.call_args.kwargs["cwd"] == desktop_dir
     launch_env = mock_run.call_args.kwargs["env"]
     assert launch_env["ELECTRON_DISABLE_SANDBOX"] == "1"
+
+
+def test_desktop_default_launch_pins_current_cli_for_local_backend(tmp_path, monkeypatch):
+    root = _make_desktop_tree(tmp_path)
+    desktop_dir = root / "apps" / "desktop"
+    monkeypatch.setattr(cli_main, "_desktop_workspace_root", lambda: root)
+    monkeypatch.setattr(cli_main.shutil, "which", lambda name: None)
+    current_hermes = _make_hermes_entrypoint(tmp_path)
+    monkeypatch.setattr(cli_main.sys, "argv", [str(current_hermes), "desktop"])
+    packaged_exe = _make_packaged_executable(root, monkeypatch)
+    launch_ok = subprocess.CompletedProcess([str(packaged_exe)], 0)
+
+    with patch("hermes_cli.main.subprocess.run", return_value=launch_ok) as mock_run:
+        rc = cli_main.cmd_gui(_ns(skip_build=False))
+
+    assert rc == 0
+    launch_env = mock_run.call_args.kwargs["env"]
+    assert launch_env["HERMES_DESKTOP_HERMES"] == str(current_hermes.resolve())
+    assert "HERMES_DESKTOP_HERMES_ROOT" not in launch_env
+    assert mock_run.call_args.kwargs["cwd"] == desktop_dir
 
 
 def test_desktop_build_only_verifies_prebuilt_app_without_npm(tmp_path, monkeypatch, capsys):
