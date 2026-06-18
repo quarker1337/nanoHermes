@@ -2089,8 +2089,15 @@ def _make_agent(sid: str, key: str, session_id: str | None = None):
     from hermes_runtime.run_agent import AIAgent
     from hermes_cli.runtime_provider import resolve_runtime_provider
 
-    # Let already-spawning TUI-owned MCP discovery finish before the agent
-    # snapshots its tools. Bounded, so slow/dead servers cannot freeze startup.
+    # Let already-spawning dashboard/shared MCP discovery and stdio-TUI-owned
+    # discovery finish before the agent snapshots its tools. Both waits are
+    # bounded, so slow/dead servers cannot freeze startup.
+    try:
+        from hermes_cli.mcp_startup import wait_for_mcp_discovery
+
+        wait_for_mcp_discovery()
+    except Exception:
+        pass
     try:
         from tui_gateway.entry import wait_for_mcp_discovery
 
