@@ -255,6 +255,69 @@ def test_list_dedupes_dict_model_matching_singular_default(monkeypatch):
     assert ds_rows[0]["models"] == ["deepseek-chat", "deepseek-reasoner"]
 
 
+def test_user_provider_without_key_and_without_explicit_models_probes_live_catalog(monkeypatch):
+    """providers: endpoints with no key and no explicit models should still probe.
+
+    Local llama.cpp/Ollama/vLLM endpoints commonly expose /v1/models without
+    auth. Requiring an api_key left those picker rows empty unless users added
+    a fake placeholder key.
+    """
+    monkeypatch.setattr("agent.models_dev.fetch_models_dev", lambda: {})
+    monkeypatch.setattr(providers_mod, "HERMES_OVERLAYS", {})
+
+    calls = []
+
+    def _fetch(api_key, api_url):
+        calls.append((api_key, api_url))
+        return ["llama-local", "qwen-local"]
+
+    monkeypatch.setattr("hermes_cli.models.fetch_api_models", _fetch)
+
+    providers = list_authenticated_providers(
+        current_provider="openai-codex",
+        user_providers={
+            "local-llama": {
+                "name": "Local Llama",
+                "base_url": "http://localhost:8080/v1",
+            }
+        },
+        custom_providers=[],
+        max_models=50,
+    )
+
+    row = next(p for p in providers if p["slug"] == "local-llama")
+    assert calls == [("", "http://localhost:8080/v1")]
+    assert row["models"] == ["llama-local", "qwen-local"]
+    assert row["total_models"] == 2
+
+
+def test_user_provider_without_key_keeps_explicit_models_without_live_probe(monkeypatch):
+    """No-key providers with explicit models are treated as intentional subsets."""
+    monkeypatch.setattr("agent.models_dev.fetch_models_dev", lambda: {})
+    monkeypatch.setattr(providers_mod, "HERMES_OVERLAYS", {})
+
+    def _fetch(_api_key, _api_url):  # pragma: no cover - failure path assertion
+        raise AssertionError("explicit no-key models should not be live-probed")
+
+    monkeypatch.setattr("hermes_cli.models.fetch_api_models", _fetch)
+
+    providers = list_authenticated_providers(
+        current_provider="openai-codex",
+        user_providers={
+            "public-subset": {
+                "name": "Public Subset",
+                "base_url": "https://public.example/v1",
+                "models": {"allowed-model": {"context_length": 8192}},
+            }
+        },
+        custom_providers=[],
+        max_models=50,
+    )
+
+    row = next(p for p in providers if p["slug"] == "public-subset")
+    assert row["models"] == ["allowed-model"]
+    assert row["total_models"] == 1
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # #9210: group custom_providers by (base_url, api_key) in /model picker
