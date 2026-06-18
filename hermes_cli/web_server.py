@@ -5246,7 +5246,13 @@ async def add_mcp_server(body: MCPServerCreate):
         server_config["auth"] = body.auth
 
     try:
-        _save_mcp_server(name, server_config)
+        if not _save_mcp_server(name, server_config):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Server '{name}' rejected: suspicious command/args configuration",
+            )
+    except HTTPException:
+        raise
     except Exception as exc:
         _log.exception("POST /api/mcp/servers failed")
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -6401,6 +6407,61 @@ def _write_profile_model(profile_dir: Path, provider: str, model: str) -> None:
         save_config(cfg)
     finally:
         reset_hermes_home_override(token)
+
+
+def _write_profile_mcp_servers(profile_dir: Path, servers: List["MCPServerCreate"]) -> int:
+    """Write MCP server entries into a specific profile's config.yaml.
+
+    Scoped to ``profile_dir`` using NanoHermes' context-local HERMES_HOME
+    override. Suspicious stdio entries are skipped rather than persisted.
+    Returns the number of servers written.
+    """
+    from hermes_runtime.hermes_constants import (
+        set_hermes_home_override,
+        reset_hermes_home_override,
+    )
+    from hermes_cli.mcp_security import validate_mcp_server_entry
+
+    written = 0
+    token = set_hermes_home_override(str(profile_dir))
+    try:
+        cfg = load_config()
+        mcp = cfg.setdefault("mcp_servers", {})
+        for server in servers:
+            name = (server.name or "").strip()
+            if not name:
+                continue
+            entry: Dict[str, Any] = {}
+            if server.url:
+                entry["url"] = server.url
+            if server.command:
+                entry["command"] = server.command
+            if server.args:
+                entry["args"] = list(server.args)
+            if server.env:
+                entry["env"] = dict(server.env)
+            if server.auth:
+                entry["auth"] = server.auth
+            if not entry:
+                continue
+            issues = validate_mcp_server_entry(name, entry)
+            if issues:
+                _log.warning(
+                    "Profile-create: skipping MCP server '%s': %s",
+                    name,
+                    "; ".join(issues),
+                )
+                continue
+            mcp[name] = entry
+            written += 1
+        if written:
+            save_config(cfg)
+        elif not mcp:
+            cfg.pop("mcp_servers", None)
+            save_config(cfg)
+    finally:
+        reset_hermes_home_override(token)
+    return written
 
 
 @app.get("/api/profiles")
