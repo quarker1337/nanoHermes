@@ -91,8 +91,10 @@ def test_runtime_install_uses_package_spec_and_stamps_pip_install_method() -> No
     assert 'log_success "Main package installed (runtime wheel: $RUNTIME_PACKAGE_SPEC)"' in runtime_body
 
     main_body = _function_body(text, "main")
-    assert 'echo "pip" > "$HERMES_HOME/.install_method"' in main_body
-    assert 'echo "git" > "$HERMES_HOME/.install_method"' in main_body
+    assert 'echo "pip" > "$INSTALL_DIR/.install_method"' in main_body
+    assert 'echo "git" > "$INSTALL_DIR/.install_method"' in main_body
+    assert 'echo "pip" > "$HERMES_HOME/.install_method"' not in main_body
+    assert 'echo "git" > "$HERMES_HOME/.install_method"' not in main_body
 
 
 def test_wheel_config_and_skill_sync_use_installed_data_not_repo_paths() -> None:
