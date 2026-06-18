@@ -1,0 +1,6 @@
+Current branch: sync/upstream-20260618
+Sync branch: sync/upstream-20260618
+Current upstream base: 75cd420b3ba1b83185020c6d4506d7cc53b12e2b
+Target upstream ref: upstream/main
+Target upstream commit: 38c8a9c10fb3680beb6170a604cbec209fcb89a5
+Upstream changed files in patch range: 2323

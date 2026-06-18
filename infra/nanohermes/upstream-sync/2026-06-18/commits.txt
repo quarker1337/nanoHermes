@@ -1,0 +1,2058 @@
+38c8a9c10 (upstream/main) feat(memory): batch operations for single-turn memory updates (#48507)
+2fa16ec2d Merge pull request #48529 from kshitijk4poor/salvage-48372-eap
+fd12e59e6 fix(install): fail fast when uv venv genuinely fails under relaxed EAP
+c37fdec2d feat(dashboard): surface full per-MCP catalog detail; fix pip-install doc (#48520)
+4af16b5da Merge pull request #48206 from ehz0ah/fix/openviking-current-api-rebased
+5ffbfed19 feat(mcp-catalog): add official Unreal Engine 5.8 MCP server
+58ad6942d fix(tui): don't make Enter swallow trailing-space-only slash completions (#48425)
+25c590ccd fix(skills): refuse SKILLS_DIR root in rmtree guard, not just outside-tree
+f1254c8ea fix(skills): rmtree scope guard + default pre_update_backup to true (#48200)
+41babc702 chore(release): map iamlukethedev to AUTHOR_MAP
+3c3ac19d9 fix(#37878): Address review feedback — fix trailing whitespace and add ANTHROPIC_API_KEY test
+2e5c04aaf fix(#37878): scrub operator environment before launching cua-driver MCP
+b39ec2fc3 Merge pull request #48341 from xxxigm/fix/install-ps1-powershell-host-resolution
+646cd1b43 fix(nix): refresh npmDepsHash after the Electron 40.10.2 pin (#47792) (#48457)
+ef4b897a1 chore(release): map srojk34 author email
+92e6d8c85 fix(desktop): dispose open PTY sessions in before-quit handler
+2f7c4858a fix(tui): refresh tool snapshot when MCP discovery lands after agent build (#48403)
+8abdab24c fix(tui): MCP headline counts connected servers, not disabled ones (#48402)
+67316fdc9 fix(install): relax native stderr handling in install.ps1 (#48352)
+feff283e1 test(install): lock uv installer to a resolved PowerShell host
+a14bae6bc fix(install): resolve PowerShell host instead of bare `powershell` for uv
+2a5d51c16 fix(openviking): adapt memory provider for current api
+426f321e8 Merge pull request #48299 from NousResearch/chore/author-map-infinitycrew39
+ca28c630c chore(release): map infinitycrew39 author email
+9b2f7d2cb Merge pull request #48292 from NousResearch/fix/langfuse-trace-scope-salvage
+0787ea07c test(langfuse): pin exact surviving key in turn-isolation test
+f4fbaa6cd fix(langfuse): bound _TRACE_STATE growth from non-finalizing turns
+e1d10ec1e refactor(langfuse): extract _scope_prefix from _trace_key
+860cf5133 Merge pull request #48293 from kshitijk4poor/chore/skills-diff-cleanup
+f6fac60e6 refactor(skills): dedupe file-listing, share user-modified predicate, trim diff contract
+b4356135f test(langfuse): add end-to-end turn-isolation regression
+40ed67ccf test(langfuse): cover turn/api trace-key scoping
+0b54a33a3 fix(langfuse): scope trace state by turn/request ids
+737007e33 Merge pull request #48286 from kshitijk4poor/salvage/skills-list-modified-diff
+677791606 fix(skills): surface list-modified hint on both update paths + disambiguate diff
+481f0417d test(skills): cover list-modified + diff for bundled skills
+085fc5d00 feat(skills): find & diff user-modified bundled skills
+edcde6b26 Merge pull request #48265 from kshitijk4poor/chore/ov-atomic-json-write
+5494c1e9b refactor(openviking): reuse atomic_json_write for ovcli config; drop dead constants
+832d5967f Merge pull request #48262 from kshitijk4poor/salvage-32445
+eaa098421 chore: drop committed PR-infographic assets from the repo (#48261)
+1153b42b2 Merge upstream/main into OpenViking setup-UX (salvage #32445)
+c66163453 fix(dashboard): stream file uploads via multipart instead of base64 JSON (NS-501) (#47663)
+9c3c5da35 fix(backup): hermes import never overwrites volatile gateway runtime state (NS-501) (#48243)
+0ddd21c74 feat(relay): managed-boot self-provision client (Phase 3, gateway side) (#48242)
+4440d77bf fix(update): scope install-method stamp to the code tree, not $HERMES_HOME (#48188)
+3769dff5d fix(approval): honor glob command allowlist entries (#43051)
+c276b017a feat(relay): connector⇄gateway channel auth + signed-HTTP inbound receiver + enroll CLI (#48147)
+fcf6cb3d7 fix(docker): supervised gateway uses --replace to take over stale holder (NS-505) (#47555)
+c5eb64b9f fix(xai): scope native web_search to swap-only + reconcile composer ctx to 200k
+6f89e17a3 fix(xai): OAuth Responses native web_search, incomplete guard, grok-composer context
+4b7a18600 fix(desktop): retry the self-update rebuild once so the app relaunches (#48122)
+020e59d3c fix(agent): dampen empty-name phantom tool-call loop (#47967) (#48109)
+86f2946fb fix(dashboard): recover the Chat tab when the agent session ends (NS-504) (#47674)
+9ba4615db fix(dump): show commit date instead of release date in hermes debug (#48104)
+c1f9eb0ec fix(desktop): resolve electronDist dynamically + self-heal blocked installs (supersedes #48081/#48082) (#48091)
+acc8916ac test(gateway): live ws-transport round-trip + config-driven registration
+237fa7d29 feat(gateway): register relay adapter from config; drop HERMES_GATEWAY_RELAY gate
+6b03874d0 feat(gateway): production WebSocketRelayTransport + descriptor negotiation
+6e20c1992 docs(gateway): rewrite contract §6 to the A2 trust-boundary model
+3db9b3e61 feat(gateway): token-less follow_up outbound op (A2 capability action)
+c28a02b49 test(gateway): shed platform crypto from the relay path (A2 invariant)
+e74577ed0 test(gateway): Telegram relay round-trip (Phase 1 generalization proof)
+5feec8b4c test(gateway): enforce relay contract-doc ⟷ Python conformance
+c803661ce fix(gateway): register relay connection checker
+c366466d7 test(relay): assert connector stub never leaks into production paths
+ab1a42fce docs: relay<->connector cross-repo contract (v1, experimental)
+a3cdd8c39 feat(relay): route mid-turn /stop over relay interrupt channel
+d0133fd8e feat(relay): register RelayAdapter through platform registry (flagged off by default)
+259e78e17 feat(relay): transport protocol + test-only stub connector
+b0999c82f feat(relay): generic RelayAdapter advertising negotiated capabilities
+3db49381d feat(relay): derive descriptor from PlatformEntry
+53d9b9830 feat(relay): experimental CapabilityDescriptor schema
+e9a2ce658 test: lock gateway adapter capability surface (relay phase 0)
+6092be413 Harden hosted Docker install tree against self-modification (#47490)
+f8098c6b6 fix(desktop): resolve electronDist to the actual electron install location (#48081)
+016bce1a0 fix(desktop): recover stranded session windows when resume fails (#47655)
+fd674af47 fix(photon): preserve text in mixed iMessage attachments (salvage #46513) (#46818)
+7fbb8c9df Merge pull request #48042 from kshitijk4poor/salvage-47662
+ee41aa0c1 feat(desktop): add dismiss control to chat error banners (#47985)
+5a00bd151 fix(desktop): persist /title set before the first message instead of queuing (#47987)
+22b6942fc feat(search_files): headroom compression evaluation report + lossless densification (#47866)
+394cdf48c fix(logging): alias RotatingFileHandler to concurrent-log-handler (salvage #44921) (#46794)
+c83544890 fix(openviking): don't block the command thread on session switch; lock turn state
+33b1d1445 fix(desktop): pin Electron below the broken native extract-zip install (#47792)
+b07b7894e fix(desktop): keep streaming painting in unfocused secondary chat windows (#47919)
+0c1e8d0ba Merge remote-tracking branch 'upstream/main' into salvage-47662
+1e6c4ba74 Merge pull request #47973 from kshitijk4poor/fix/ov-skill-scaffolding
+4de4a4e2d fix(tests): type-correct OpenViking skill-scaffolding test sentinels
+49d7481df Merge pull request #47706 from NousResearch/fix/cli-login-deprecation-graceful
+aa6f77596 chore: add AUTHOR_MAP entry for #47904 salvage
+eaddeaf2e feat(xai): add grok-composer-2.5-fast to xAI OAuth model picker
+cc9f37e77 chore: map Rivuza to AUTHOR_MAP for #44249 salvage
+3d21666b2 fix: preserve multimodal user content during persistence
+c2fa302e9 Merge pull request #47913 from xxxigm/fix/desktop-backend-skew-toast-nag
+c6c8abbad refactor: remove agent-callable send_message tool (#47856)
+f10f7114f Merge pull request #47664 from NousResearch/bb/desktop-markdown-spread-overflow
+0138282f9 perf(desktop): keep oversized messages from freezing the chat
+992b92238 fix(curator): stop restore from matching unrelated skills by name prefix
+cbfa018ae fix(auth): retry Codex device-code login on 429 with clear rate-limit message (#47860)
+06d907dc4 fix(dashboard): only run runtime-pid liveness fallback against local status
+dc86d48a3 fix(dashboard): use await-safe config-only scope for /api/status profile
+674e8b098 Fix dashboard gateway profile scoping
+f80381c45 feat(prompt): scale context-file cap to model window + point agent at truncated file (#47846)
+49ef0241e chore(release): map Adolanium author email for PR #44628 salvage
+f4100f439 fix(desktop): list markers and quote border follow RTL message direction
+fc1119ca6 fix(curator): stop the rollback safety snapshot from pruning its target
+7bbffceb9 feat(curator): make skill consolidation opt-in (prune stays default-on) (#47840)
+e48803dae fix(gateway): defer macOS launchd reload when run inside the gateway tree (#47842)
+4d39a603d fix(codex): restore session_id/x-client-request-id HTTP headers for cache routing (#47335)
+435c706e8 fix(desktop): stop a failed turn leaking into every other thread
+f9c8d95e4 Merge pull request #47723 from NousResearch/salvage/oauth-mcp-prefix
+b70a4e753 fix(anthropic): also normalize MCP-server tool names to mcp__ on OAuth wire
+3d3786929 fix(anthropic): use double-underscore mcp__ prefix for OAuth tool names
+a7ec33444 fix(cli): deprecated `hermes login` fails gracefully for any provider
+9901141d6 Merge pull request #47701 from kshitijk4poor/salvage/cli-completer-keystroke-latency
+ca6542f60 docs(cli): note URL exclusion in _extract_path_word docstring
+99a20f8d9 test(openviking): update plugin expectations
+fbaad3031 test(cli): URL tokens must not trigger filesystem path completion
+f48b31203 fix(cli): keep typing responsive by not blocking the keystroke loop
+3ac6551ba fix(openviking): handle rewound session switches
+b82eca2be fix(desktop): isolate message render crashes from the root boundary
+547a014e7 fix(desktop): avoid stack overflow rendering huge fenced blocks
+00c045b43 fix(openviking): harden session writes and switch commits
+f3b813c02 test(openviking): preserve content/write memory writes
+91e9459e1 fix(openviking): track writers per-session so commit waits for all
+eddbf291a fix(openviking): close remaining session-boundary races on switch
+a30b40c73 fix(openviking): close session-boundary races on sync_turn and on_session_end
+813a4e383 fix(openviking): implement on_session_switch hook (#28296)
+5e01a5dbf fix(cli): detect containerd/CRI cgroup-v2 containers in is_container() (#47131)
+36ae95847 feat(gateway): gate message timestamps behind opt-in (default off)
+bd7fc8fdc feat(gateway): inject stable human-readable message timestamps
+b7f0c9cd5 fix(desktop): honor pre-session model pick + restore global reasoning/speed defaults (#47447)
+d1ecebcbf fix(desktop): re-download Electron binary via mirror when pack fails (#47266) (#47276)
+db44af004 test(model-picker): cover two overlapping user-defined custom providers
+1b962f001 fix(models): pass model.base_url to fetch_models in /model picker
+9137b86a5 fix(skills): ignore support docs in skill discovery
+7493de7fc test(model-switch): cover section-3 no-auth probe; map chimpera author
+1039e90b5 fix(model-switch): probe /v1/models for providers without api_key
+8ed16a7a0 test(telegram): rich-reply recovery via send-time index
+3f80bcac5 chore(release): AUTHOR_MAP entry for x1erra (Sierra)
+01ae9b853 fix(telegram): resolve replies to rich (sendRichMessage) messages
+db01910e3 chore(release): map cyb0rgk1tty noreply email for AUTHOR_MAP
+b7fa62c53 fix(inventory): keep user-defined custom providers in model dedup
+f4ef70f6f docs(xai): update default model references to grok-build-0.1
+bbc842d31 feat(xai): default to grok-build-0.1
+28f92478e test(hooks): cover session:compress event; drop dead import
+e76e7b507 feat(hooks): session:compress event_callback for MemPalace sync
+8fa562a39 Merge pull request #47391 from kshitijk4poor/feat/add-glm-5.2
+44e5848e7 feat(desktop): stream subagent activity into watch windows (#47060)
+6ebc44991 fix(prompt): isolate truncation warnings per context
+f6a42b1ac feat(prompt): make context-file truncation limit configurable
+b2da39a0f feat: add z-ai/glm-5.2 to OpenRouter and Nous model lists
+17251e865 Merge pull request #46857 from liuhao1024/fix/model-picker-merge-live-static
+658ac1d86 fix(models): keep curated-first ordering in live+curated merge; use pure-catalog helper in validation
+c2c55c444 fix(memory): strip skill scaffolding for all providers, not just openviking
+e3adbb5ae fix(openviking): sanitize skill memory input
+e236bb87e docs(skills): regenerate shop skill page after shop-app rename
+cf5237025 chore(release): AUTHOR_MAP entry for Joe Rinaldi Johnson
+d7668aaff chore(skills/shop): tighten description to ≤60 chars, credit contributor
+509432514 feat(skills): replace shop-app with CLI-based shop skill (v1.0.1)
+166d2457b fix(memory): avoid setup autostart for unhealthy OpenViking
+315fdae5f fix(memory): tighten OpenViking local autostart
+2c2ca0443 feat(memory): improve OpenViking setup UX
+3c76dac4f fix(memory): log OpenViking chmod failures
+2b972472c fix(memory): validate OpenViking manual setup steps
+a893d77d8 fix(memory): separate setup option descriptions
+94523764f fix(memory): choose OpenViking key type before prompting
+70f53f36c feat(memory): add manual OpenViking setup path
+7f76cf719 fix(memory): smooth setup transition after provider selection
+b0e25c9cb fix(memory): restrict OpenViking setup file permissions
+2dace37f6 feat(memory): improve OpenViking setup UX
+c6e99ab37 Merge pull request #46959 from NousResearch/bb/composer-model-selector
+80e4b8985 feat(desktop): tighten composer model picker interactions
+7d938cc5c fix(desktop): keep live model switch metadata truthful
+cb6b4127e refactor(desktop): make composer model picker sticky session state
+a68ac0c49 feat(desktop): allow /browser connect on a local gateway (#47245)
+16fc71709 fix(mattermost): harden delivery hygiene
+925b0d1ab chore: add zimigit2020 to release AUTHOR_MAP
+e65d74bc6 fix(gateway): accept `metadata` kwarg in WhatsApp/email send_image
+4858942c5 fix(auxiliary): honor main fallback chain for auto tasks (#47235)
+4d470b3db fix(slack): route /debug via /hermes to restore Telegram-parity (#47248)
+248320096 test(tui): isolate session-create no-race test from shard-sibling leakage (#47230)
+1ac76a947 chore: add MrDiamondBallz to release AUTHOR_MAP
+9a59ad73d fix(auth): preserve Codex pool-only rate-limit state
+6373aba80 feat(gateway): rename to tool_progress_grouping, add config/docs/tests
+fc956b9db feat: add tool_progress_style config (accumulate vs separate)
+98ae28657 feat(display): document and test memory_notifications setting
+4cf9d80fb feat(display): verbose skill change notifications with content previews
+20b1f4f3f feat(memory): configurable background memory update notifications
+a6364bfa0 fix(telegram): edit streamed previews in place as rich (Bot API 10.1) (#46890)
+5b3fa2636 fix(photon): unify project identifiers and update documentation for Spectrum provisioning
+ee7b8a467 fix(models): validate_requested_model falls back to curated catalog when live API omits model
+630b43892 fix(models): merge live API results with curated static catalog in generic provider path
+dd0e3e0a0 fix(desktop): tighten thread content top padding
+a0ec4f52b feat(desktop): disconnect external (CLI-managed) providers
+0e81d2fb7 feat(desktop): per-model effort/fast presets in the picker
+989d5d0cb fix(desktop): declutter date-pinned model snapshots in the picker
+c92a95a13 feat(desktop): move model selector from statusbar to composer
+c6b0eb4de fix(desktop): open remote-gateway artifacts via authenticated download (#46895)
+0441b7f19 fix(desktop): route global remote profile REST calls (#47011)
+7cd71de1f Simplify dashboard update detection to containers
+b1d6a5788 Detect containerized dashboard update management
+0b6b29a30 Hide hosted dashboard update controls
+55cb4103b Merge pull request #46951 from NousResearch/bb/new-session-window
+67233d1c2 fix(desktop): sync new sessions across windows
+0f75e9904 feat(desktop): trim scratch window chrome
+98c294126 feat(desktop): open new sessions in compact windows
+0a8f3e21b fix(delegation): forward background flag so delegate_task(background=true) runs async (#46968)
+2dbc3bd93 fix(skills): guard recursive skill delete against tree-escape (#46929)
+9d2ec8d35 Merge pull request #46244 from skyc1e/fix/desktop-explorer-refresh
+423d24780 Merge pull request #46909 from NousResearch/bb/coalesce-interleaved-reasoning
+37d717054 refactor(desktop): unify stream-part coalescing into one helper
+1cb75b797 fix(desktop): coalesce interleaved reasoning/content stream parts
+5bfed0fe0 feat(skills): add optional payments skills (Stripe Link, MPP, Projects) (#31343)
+5a0e0d35b fix(mattermost): preserve thread-local delivery hygiene
+d2b34e89b Merge pull request #44431 from erosika/feat/honcho-identity-tree
+6dde7d465 docs(memory-providers): cover gateway identity mapping for Honcho
+c7513df4f docs(honcho): clarify pinUserPeer pins only non-agent users
+062c17d34 Merge pull request #46867 from NousResearch/hermes-always-run
+e0492aa2d fix(ci): always run pull_request checks
+cffd6e3c8 Merge pull request #46078 from xxxigm/fix/discord-slash-command-100-cap
+c66ecf0bc feat(delegation): async background subagents via delegate_task(background=true) (#40946)
+368fcf1ff fix(desktop): read HERMES_HOME from the Windows registry when env is stale (#46772)
+39f479cba Merge pull request #46085 from xxxigm/fix/bundled-node-global-npm-path
+ed20f5ed0 fix(desktop): let explicit model switches escape broken config providers (#42241) (#46796)
+2a08b8c86 test(dump): cover terminal backend override reporting
+b2a476646 fix(dump): report effective terminal backend in `hermes debug`
+60cc42e38 fix(inventory): deduplicate models between user-defined and aggregator providers
+9df1a1a8d fix(doctor): recognize nvidia as vendor-slug-accepting provider
+c33e0457d Merge pull request #46836 from NousResearch/bb/salvage-macos-electron-pack
+f7c1cbe66 docs: point desktop download links to site root (deprecate /desktop) (#46795)
+c23a2eec1 chore: map salvaged contributor email for attribution (#38673)
+f3b32e9f5 fix(desktop): restore Electron binary before macOS pack rename (salvage #38673)
+5f6be7f31 fix(teams): package Microsoft Teams SDK as an installable extra (salvage #43945) (#46764)
+0bbf325a8 fix(dashboard): scope chat sidebar model card to selected profile (#46665)
+0bbff1fc7 fix(deps): declare websockets as core dep + relax dev setuptools pin (salvage #45486, #44693) (#46744)
+ae433634d fix(desktop): move tsconfig to es2023
+9eb0bcd60 change(ci): rip out nix ci for now
+45e2f4fdc nix: refresh npmDepsHash for the @assistant-ui/store pin
+30377e108 ci(desktop): build the renderer on PRs so vite breaks fail in CI
+f02484feb test(deps): guard @assistant-ui cluster on one tap version
+eae3836eb fix(desktop): pin @assistant-ui/store so the cluster shares one tap
+3e7e9b24d fix: harden salvaged session and browser improvements
+ead38107a feat(status): restore model and context in gateway status
+5035fa902 feat(display): show delegate_task goals in tool progress notifications
+5b2604df9 fix(state): skip redundant trigram backfill before v11 FTS rebuild
+2f2e3616b fix(config): read browser inactivity timeout from config
+bee13817f test(desktop): cover $connection resync on profile switch
+fbabf438a fix(desktop): sync $connection on profile switch so remote profiles attach images as bytes
+49e743985 fix: route minimax m3 reasoning controls through profile
+ba3883cd1 fix(minimax): enable reasoning extra_body for api.minimax.io
+be7c919bf fix(process): label background completion causes (#46659)
+733472952 fix: complete cron jobs lock salvage
+e5b4cf7be fix(cron): make jobs.json writes safe across processes
+29c698559 fix(nix): refresh npm deps hash
+92a456f71 fix(cli,deps): clear esbuild audit loop
+975b9f0a5 docs: recommend standard installer for development (#46646)
+0d82060c7 fix: harden WhatsApp target alias salvage
+ea49a7963 fix(messaging): route WhatsApp group JIDs to the target, not the home DM
+c17469cb1 chore: map Veritas-7 release attribution
+febdddb41 fix(auth): refresh xAI OAuth tokens earlier
+aab2e99ba test: cover request debug dump redaction
+ad58dd51a redact secrets in API request debug dumps
+a688d2a1b test: assert disk cleanup prunes protected walks
+40699c329 🐛 fix(disk-cleanup): avoid brittle sweep review issues
+c1a70a543 🐛 fix(disk-cleanup): prune protected cleanup walks
+2cddc9c89 fix(bedrock): check boto3 version >= 1.34.59 before using converse_stream
+f79b109f4 chore: map 0xneobyte release author
+ec05d2bc3 fix(gateway): evict scoped lock when PID+start_time match but process is not a gateway
+a376ca008 feat(hindsight): make observation scopes configurable on retain
+8844e091c Merge pull request #46614 from kshitijk4poor/salvage/xai-oauth-profile-writethrough
+1227007ae chore: map capt-marbles contributor email for attribution
+497352bc4 fix(auth): write rotated xAI OAuth tokens back to global root (#43589)
+f1d6f0436 fix(auth): resolve xAI OAuth credentials across profiles
+dcc321695 fix(mcp): fail fast for noninteractive oauth without tokens
+aca11c227 fix(docker): skip gateway reconciliation in dashboard container (autodetect) (#46293)
+6cb88a087 Merge pull request #46552 from kshitijk4poor/salvage/file-tools-session-cwd
+8fce54499 refactor(tools): extract shared sentinel-free abs cwd validator
+b0c99c12d docs(tools): document registered-cwd step in resolver docstrings
+ddf7c7af8 refactor(tools): consolidate task-override lookup into one helper
+d6a8d9dca fix(tools): respect session cwd in file tools
+95715dcb0 fix(s6): reserved default gateway must not follow sticky active_profile (#46483)
+80f8ffc74 fix(dashboard): pin machine-dashboard reroute to the machine root, not $HOME/.hermes (#46487)
+c2b7669ad fix(s6): clear stale log lock before startup (#46289)
+b77096726 fix(s6): persist profile gateway desired state (#46292)
+61ee2dbfd fix(s6): make profile gateway log parent writable (#46291)
+f79551378 fix(windows): kill hermes before recreating venv to release _bcrypt.pyd lock (#45120)
+8fe334b05 fix(desktop): inset hover-reveal trigger past the adjacent scrollbar (#44159)
+40d7c264f fix(s6): register profile gateways without auto-starting (#46266)
+4eb0ff639 Remove is_container check when restarting over dashboard (#46290)
+f3fe99863 revert(web): remove keyless Parallel search fallback (#46350)
+a829e04d6 fix: migrate cloned profile configs (#46345)
+2a14e8957 fix(kimi): surface K2.7 Code in native picker (#46309)
+bff78a34d feat(zai): add GLM-5.2 with verified 1M context window
+4e6d05c6a perf(skills): share raw config cache in skill utils (#46149)
+a1f51feb7 fix(telegram): avoid rich final duplicate previews (#46206)
+6c34088a1 Merge pull request #46237 from kshitijk4poor/salvage/46095-cross-process-cache
+fc2b8b3d3 Merge pull request #46236 from kshitijk4poor/salvage/disabled-skills-union
+3bc4a2ff7 fix(gateway): re-baseline agent-cache message_count after each turn
+ce19fdb7c fix(skills): apply global|platform disabled union to all resolution sites
+7f245b003 fix(gateway): invalidate agent cache on cross-process session writes (#45966)
+7bbe7024c fix: filter platform-disabled skills from <available_skills> prompt (#46201)
+7433d5f0e fix(gateway): scope early duplicate guard to pid file
+143679305 fix(gateway): block shell gateway run when a service supervises the profile
+08d89e7ab fix(desktop): limit thinking shimmer to the disclosure label (#46197)
+2c174bce2 fix(gateway): preserve new input on interrupted replay cleanup
+5191c1c2c fix(gateway): stop replaying interrupted tool-call tails and auto-continue notes
+0f3670ba7 chore(release): map Diyoncrz18 author email
+288f7026e fix(messaging): correct Weixin personal account labeling
+efbe1635d fix(gateway): include replied-to media attachments (#46107)
+a27d7e68c fix(mcp): block suspicious stdio configs before probe (#46112)
+13a1bd0f8 perf(model-metadata): persist OpenRouter metadata cache (#46114)
+0e22bf643 docs(gateway): document exact silence tokens (#46105)
+972a9885e fix(mcp): block exfil-shaped stdio server configs (#46083)
+9459057d7 fix(telegram): guard rich details math crash (#46102)
+cf7d5932f fix(email): make IPv4 SMTP fallback use supported sockets
+04d4471d7 fix(email): use SMTP_SSL for port 465 and fall back to IPv4 on timeout
+1db8f7ea8 fix(install): repair existing managed-Node global prefix on re-run
+5105c3651 perf(api-server): normalize chat content linearly (#46079)
+293c04fef fix(gateway): suppress exact silence tokens without mutating history
+98205da00 test(install): cover bundled-Node npm global prefix redirect
+a4ee1f223 fix(install): make `npm install -g` packages reachable on PATH
+10bad2faf fix(gateway): serialize startup auto-resume before inbound (#46074)
+2b4873f7f fix(agent): persist repaired-turn responses (#46071)
+723c2331b fix: make profile subprocess HOME policy explicit
+b00060ce5 fix(agent): expose HERMES_REAL_HOME in subprocess envs for profile isolation
+0428945b5 fix(desktop): keep profile homes out of bootstrap (#46073)
+8f4a718f9 test(discord): guard slash-command registration against the 100 cap
+5e851bc6b fix(discord): cap slash commands at Discord's 100-command limit
+afc861550 perf(webhook): prune request caches incrementally (#46065)
+89bdb1e54 fix: read dashboard spa assets as utf-8
+7b9dc7cd0 test(gateway): align web profile wrapper expectation
+d76a58bd1 fix(gateway): resolve sudo profile system installs
+1f5eef809 test(tui): tolerate resume init kwargs in protocol tests
+9f33d673e fix(tui): persist resumed profile cwd updates to profile db
+d842155da Keep resumed profile cwd scoped to profile DB
+4936a49a0 fix(mcp): preserve loop during probes
+85e6232a0 fix(providers): support anthropic proxy v1 endpoints
+81e42335a fix(file-safety): relax user-write deny policy (#45947)
+526a1e24b Merge pull request #46029 from NousResearch/bb/summarize-gui
+1eb13744b fix(desktop): polish compaction indicator and preserve scrollback
+49dd91d68 fix(desktop): show copied checkmark on session Copy ID (#46030)
+715b69172 fix(desktop): show summarizing indicator during auto-compaction
+9cbb91abd fix(desktop): clarify UX — loading, enter-to-send, radio align (#46014)
+c8ad2ca99 Merge pull request #46013 from kshitijk4poor/salvage/refusal-content-filter
+10bd01972 refactor(agent): share the content_policy_blocked result builder + recovery hint
+12c84d6c7 fix(transports): only treat a refusal as terminal when it is the sole payload
+ab26541b9 test(transports): lock in content_filter passthrough for OpenRouter
+bb46bf8ce fix(agent): surface model refusals instead of retrying them as errors
+4b5ba112a fix: shrink images to reported provider dimension limit (#45979)
+cdf30a7ac Merge pull request #45866 from NousResearch/bb/desktop-notifications
+b0288ae9b feat(desktop): move completion-sound picker into Notifications settings
+630a4ef03 feat(desktop): native OS notifications with per-type toggles
+b4ba3f5e3 feat(desktop): add curated completion cue for agent turn completion (#42480)
+8f278403d perf(execute-code): stop waiting on idle RPC accept (#45948)
+1b16c4817 fix: guard OAuth account removal
+e986e3fc6 fix: add provider account removal
+12682d96b feat(telegram): restore rich messages opt-out
+8d5d36d79 fix(dispatch): forward session_id into registry.dispatch (#28479)
+7aaae7acd fix(ssl): align guard docs and escape hatch
+73d135774 style(agent): keep run_agent import order stable
+af1995a83 chore(release): map chromalinx noreply author
+dc90ca4e1 fix(ssl): run CA guard during agent initialization
+af5b52647 fix(ssl): validate CA bundle paths before provider calls
+b42c5bf65 test(ssl_guard): fix macOS fallback test that passed for the wrong reason
+a218a0f15 fix(agent,gateway,doctor): add SSL CA cert bundle fail-fast guard
+110687914 perf(process): wake waiters on background completion (#45831)
+6b76284c7 fix(desktop): surface off-screen approvals via the jump-to-bottom control (#45853)
+4026f526d chore(release): map MaxFreedomPollard author email
+9a2b97632 test(skills): add regression tests for bundled-update backup recovery
+3581131e7 fix(skills): make bundled-update backup handling crash-safe and idempotent
+bf8effad0 fix(utils): copy fallback for atomic replace across devices (#43852)
+817f39231 feat(read): extract notebook and office documents (#37082)
+2b67e96ae fix(approval): gate in-place edits to sensitive user files
+abd69b811 fix(approval): detect absolute home shell rc writes
+da28d5d11 fix(security): gate cp/mv/install into ~/.ssh, credential, and shell-rc files
+1fa761f8d fix(search): keep partial results on search timeout (#36142)
+069bfd654 fix(agent): keep Codex reasoning replay on Codex path
+1d584a301 fix(agent): treat Codex reasoning items as thinking-only
+57c2a55be fix(telegram): harden rich message fallback handling
+0a865e594 fix(desktop): bypass Chromium editing pipeline for large paste & select-delete (#45812)
+c8e5f34f2 fix(gemini): strip native self prefixes before generateContent (#36141)
+7d11fa4e9 fix(codex-responses): let final_answer complete top-level incomplete responses
+7c0605bf2 fix(telegram): preserve rich formatting on stream final
+819def44c fix(agent): scope Nous tags to Nous auxiliary calls
+08890d77e fix(plugins): normalize browser-pasted GitHub repo URLs (#33539)
+425e777f5 fix(desktop): polish slash command completion (space/tab/click + typed args) (#45760)
+7be22e37e Merge pull request #45753 from kshitijk4poor/salvage/gateway-auto-resume-duplicate-agent
+28902dc89 chore: map liuhao1024 contributor email for attribution
+63097ee0d test(gateway): cover auto-resume full-path no-regression; clarify guard docstring
+6e2fd955c fix(gateway): claim session slot before auto-resume task to prevent duplicate agents
+78c11d99e fix(update): stop Windows gateways before mutating install
+957a8ffa8 fix(bedrock): omit sampling params for restricted Claude models
+cc14b7471 docs(profile): update clone-from references
+9b5f7b63c fix(profile): make clone-from a full source selector
+d146b8517 chore(release): map WompaJango author
+28bf8fb47 feat(dashboard): clone profiles from any source
+3380563d9 fix(security): stop /api/status leaking host paths and PID on gated binds
+ad7436a5d fix(gateway): preserve WeCom per-group sender allowlists
+fc4635458 fix(security): fail closed when an own-policy gateway adapter has no allowlist
+1185dfd77 test: cover legacy Office document extensions
+f82cb4812 fix(platform): add .xls, .doc, .ppt to SUPPORTED_DOCUMENT_TYPES
+4fd9397ae fix(codex): drop extra_headers for chatgpt.com backend
+45f9099e5 fix(matrix): preserve markdown table structure
+4373e802a fix(docs): reuse healthy skills index during Pages deploys (#45616)
+d206e1f51 fix(dashboard): keep local file browser on home
+16fb573ba fix(gateway): clear bloated compression binding on compression-exhaustion auto-reset
+6f43ff557 chore(release): map Gemini schema contributor
+eed61a125 fix(gemini): add role field to systemInstruction
+74c5158b1 fix(model): show bare custom endpoints in gateway picker (#45597)
+6724daa2c fix: keep CLI idle timer ticking (#45592)
+aa53a78d6 fix(desktop): hand off Windows bootstrap recovery (#45594)
+0333a9992 fix: merge session-only model analytics rows (#45582)
+5acd185f7 fix(moonshot): handle union type arrays in tool schemas
+39a35b784 chore(release): map custom provider resume contributors
+2667601c0 fix(tui): keep reasoning-only assistant turns visible on session resume
+643dc8279 Fix custom provider identity loss in session persistence
+e256f4aae fix(gateway): don't restore a bare billing provider as the resumed session's provider
+cb125c2b3 fix(kanban): pin assigned profile toolsets for workers (#45590)
+a59d5e37e feat(telegram): make rich messages always on (#45584)
+4b646bc21 fix(auxiliary): preserve main provider base url (#45587)
+62b4618e9 fix(dashboard): scope sessions and analytics to selected profile (#45598)
+2abcae967 fix(cli): preserve renderer state on resize
+c814d3d1d test(installer): regression for unmerged-index update failure
+573b964dc fix(installer): clear an unmerged git index before stashing on update
+aa0798352 fix(auth): self-heal missing Codex access tokens
+311ff967d review: validate refresh_token, path-agnostic recovery log, map author email
+bd66e7e3f fix(auth): self-heal Codex refresh_token rotation by reimporting from ~/.codex
+2681c5a12 fix(photon): correct gateway start command (#45566)
+fa2aba90b docs(docker): explain per-profile gateway ports for multi-profile setups
+5b857201b fix(profiles): correct misleading per-profile gateway port docstrings
+905ed413d fix(doctor): avoid unsafe npm audit fallback
+bea6c1c01 test(doctor): assert audit-fix hint avoids crashing form and explains build-tool advisories
+a5e9b17ce fix(doctor): stop recommending the npm-crashing audit fix, explain build-tool advisories
+5d6c16e97 test(desktop): cover the inline command expander on the approval bar
+266b5a19f feat(desktop): expand the full command inline from the approval bar
+202e318cb fix(gateway): sync compression session splits before failures
+2d474e39c fix(acp): preserve memory provider tools
+2a5dc0ef3 fix(slack): make video attachments available to agents (#45512)
+197337cc4 fix(gateway): suppress duplicate final stream sends (#45517)
+8cf9d8689 fix(desktop): keep composer usable during reconnect (#45488)
+b62e57b2f Merge pull request #45445 from NousResearch/bb/desktop-stick-to-bottom
+bc060c7c1 fix(models): remove unavailable claude-fable-5 (#45492)
+3803e5fc2 fix(agent): don't treat custom:<name> pools as cross-provider mismatch (#45289)
+bdd3868b5 fix(desktop): keep profile color picker open from the context menu (#45489)
+b6c7ebf02 fix(tui): honor provider_routing config in the desktop/TUI backend (#44953)
+b2bc48cd5 Merge branch 'main' into bb/desktop-stick-to-bottom
+9cd3d8a6a Merge pull request #45466 from NousResearch/bb/fix-image-generation-placement
+b82d2e549 fix(desktop): keep the diffusion placeholder circular at any aspect
+b15dc5806 fix(desktop): keep generated images in the tool slot, not inline
+acd4278c8 fix(nix): use fetchNpmDeps hash from flake check
+be6713c53 fix(nix): refresh npm deps hash
+77687156b fix(desktop): tighten multiline user prompt spacing
+45ceee8a3 Merge branch 'main' of github.com:NousResearch/hermes-agent into bb/desktop-stick-to-bottom
+0a7a81835 Merge pull request #45255 from NousResearch/bb/desktop-stuck-tool-rows
+76b93869d fix(desktop): rebuild thread autoscroll on use-stick-to-bottom
+a85627612 Merge pull request #45414 from NousResearch/bb/fix-desktop-queue-drain-strand
+1e755ff55 fix(desktop): keep recents sorted unless manually reordered (#45404)
+7f302c91b chore: uptick
+18916376f fix(desktop): never surface "session busy" — retry every submit past it
+f23a4b7bb fix(desktop): keep queued drains quiet on transient "session busy"
+bf090deed fix(desktop): stop stranding queued prompts across backend bounces
+7d183f649 fix(desktop): theme the image-gen placeholder instead of a white square (#45354)
+492c40277 perf(desktop): cut GUI streaming & interaction lag (#45343)
+d62e9b759 build(nix): refresh npmDepsHash for the remend dependency
+3cf7d4326 perf(desktop): faster session resume & warm AudioContext at idle
+edc36f3a4 perf(desktop): incremental markdown rendering during streams
+7c226cc57 perf(desktop): isolate streaming re-renders & cut layout thrash
+a86b7b314 Merge pull request #45273 from NousResearch/bb/sidebar-workspace-dedup
+d14f6c956 fix(desktop): stop streaming autoscroll bounce; move attachments below user bubble
+a1c6349c1 Merge branch 'main' of github.com:NousResearch/hermes-agent into bb/sidebar-workspace-dedup
+78ce91750 fix(desktop): crisp terminal text via opaque xterm canvas
+1a3cd3d43 refactor(desktop): collapse sidebar drag-reorder into one generic ReorderableList
+9688c1a94 chore: add Kimi K2.7 code catalog slug (#45283)
+7e46533d9 test: compressed-summary metadata flag set in-process, stripped on wire
+956af7f3c fix(agent): add metadata flag to context compression summary messages (#38389)
+1899c8f50 fix(skills): run youtube transcript helper through uv
+dd12a5403 refactor(desktop): extract shared WorkspaceHeader for repo + worktree rows
+8905ee6b8 fix(agent): rewind flush cursor exactly when repair compacts before the cursor
+5d0408d9f fix(agent): clamp flush cursor after repair_message_sequence compaction (#44837)
+aec38855b fix(agent): preserve recent turns during compression
+0595af0ad feat(desktop): move workspace/worktree drag handle into the leading icon
+e90672696 feat(desktop): worktree-aware sidebar grouping + composer/sidebar UX fixes
+bbf020e70 feat(desktop): follow streaming output at bottom + jump-to-bottom button (#45263)
+135fe9016 fix(profiles): backfill .env for pre-existing profiles on hermes update (#45247)
+68536d437 test(compressor): regression coverage for assistant-tail anchor + compaction rollup (#29824)
+2fef3e2df fix(webui): split merge-into-tail compaction so reply renders as its own bubble (#29824)
+691ff7c18 fix(compressor): keep last visible assistant reply out of compaction summary + label handoffs in WebUI (#29824)
+7a318aae2 fix(profiles): exclude session history, backups, and snapshots from --clone-all (#45246)
+b16e22b8f fix(desktop): persist tool-row dismissal across virtualization; keep caret hittable
+2e874ef87 fix(desktop): allow dismissing settled tool rows
+0db5cb8e7 refactor(agent): hoist summary end marker to _SUMMARY_END_MARKER; strip it on rehydration
+749b7219c fix(compression): always append END OF CONTEXT SUMMARY marker to standalone summaries regardless of role
+a118b94a8 fix(dashboard): skill installs from the dashboard silently auto-cancel (#45150)
+bba9b519a fix(delegation): remove the default subagent wall-clock timeout (#45149)
+9b01c4d19 fix(update): never spawn an interactive polkit prompt when restarting a system-scope gateway (#45145)
+fca84fe20 test: regression guard for Nous 429 fallback re-entry; AUTHOR_MAP entry
+2714fc839 fix(agent): re-enter retry loop on genuine Nous 429 so fallback guard runs
+dc467488a test: assert typing-stop-before-callback as an invariant, not a call count
+c2326bc3b chore: add itsflownium to AUTHOR_MAP
+331cb38e2 fix: stop Discord typing after replies
+fa5e98fac fix(send): helpful error when --file gets a binary; document MEDIA: attachments (#45116)
+652dd9c9f fix: rich messages follow-ups — reply_parameters, send latch, opt-in default
+05b9c84ca Add Telegram Bot API 10.1 rich message support
+6b4073648 fix(tui): config.yaml wins over env model seed in per-turn sync
+bc3f4ed70 Skip redundant model switch
+8c3c08c50 Update implementation to make it cleaner
+c61815232 Update model correctly when updating from dashboard
+1e25358a8 refactor(desktop): use port 0 for ephemeral port discovery instead of PortPool reservation
+8044bf020 fix(ci): only save test durations when tests pass
+4d68984ec fix(tests): remove no-longer-needed forensics
+6ff39c31a fix(tests): guard against real 'hermes update' subprocess spawns in conftest
+c41a6534c fix(tests): mock subprocess.Popen in all _handle_update_command tests
+2f9d18711 fix(ci): remove pytest-timeout, use per-file timeout only
+46d758bb3 feat(desktop): window translucency slider in Appearance settings (#45086)
+7d4e60e44 docs(website): redirect old automation-templates URL to automation-blueprints
+79c3ed3cc fix(desktop): new chat honours the active profile instead of rubberbanding to default (#45057)
+d62979a6f feat(desktop): composer status stack, live subagent windows, editable prompts (#44630)
+9c5052170 fix(desktop): complete backend PATH for Homebrew Codex
+88dbf9510 fix(dashboard): profile-scope Channels endpoints and seed per-profile .env (#44792)
+e20e0bd74 feat(Yuanbao): support wechat forward msg (#43508)
+0fd34e8c5 fix(teams): cache document/video/audio attachments and classify as DOCUMENT (#44778)
+7ba5df0d5 feat(billing): /credits command — balance + portal top-up handoff (#44776)
+4474873d2 feat(cli): persist resolved approval/clarify prompts in scrollback (#44702)
+8e5b7592f refactor(agent): hoist MEDIA-directive regex to module level
+286ecd26d fix(agent): strip MEDIA directives from compressor summarizer input (#14665)
+8b2a3c9c5 chore: add kdunn926 to AUTHOR_MAP
+74180ebf0 fix(gateway): classify SimpleX non-image/non-audio files as DOCUMENT
+f03f161b3 fix(gateway): classify email document attachments as DOCUMENT
+1e29ab38c fix(gateway): classify Signal video attachments + catch-all DOCUMENT fallback
+8e821cd2f test(gateway): verify Signal inbound text attachment sets MessageType.DOCUMENT
+ffef9da9b test(gateway): verify Signal inbound PDF attachment sets MessageType.DOCUMENT
+8207ae888 fix(gateway): add Signal message type classification for documents
+05470aa1b feat(messaging): expose action='unreact' in send_message + react dispatch tests
+b4e95a2ef fix(photon): add clarifying comments for Windows-safe os.kill usage
+23305cfea fix(photon): normalize DM chat keys in last-inbound reaction tracker
+156f4fba9 feat(photon): add agent-facing emoji reaction support
+a23c0b378 fix(photon): use per-call httpx client in _sidecar_call
+9bfff6e16 chore(photon): bump spectrum-ts to 3.1.0
+a652131c4 fix(photon): stop gateway restarts from orphaning the sidecar on its port
+573c4e651 feat(photon): upgrade to spectrum-ts 3.0.0 (pinned) with markdown + reactions
+0a963d8c9 feat(photon): add telemetry toggle via `hermes photon telemetry`
+c196269d8 fix(credits): suppress usage gauge when top-up funds exist + add display.credits_notices toggle (#44716)
+906bee9cf fix(nix): natively compile and correctly stage node-pty for desktop app
+046f444dd Merge pull request #44738 from kshitijk4poor/salvage/memory-sync-multimodal-content
+15439bee4 refactor(memory): reuse _summarize_user_message_for_log instead of forking it
+87893fe4c fix(memory): flatten multimodal content before provider sync
+d810f2b26 Merge pull request #44676 from NousResearch/bb/fix-schema-ref-default
+b3f5e17bb fix(tui): wrap long approval commands in the Ink overlay
+81cdbbddc 🐛 fix(cli): wrap approval preview hints
+d6df38bb6 🐛 fix(cli): wrap long approval commands in prompt
+c7bee8f96 refactor(agent): drop unused tail_start param from _derive_auto_focus_topic
+434c684bf fix(agent): focus automatic compression on recent user turns
+db7714d5f Merge pull request #44331 from NousResearch/hermes/hermes-6b48295e
+343803b23 fix(cli): use subprocess on Windows for dashboard profile re-exec (#44282) (#44446)
+a942bfd9c fix(gateway): reset _last_flushed_db_idx when reusing cached agent (#44327) (#44518)
+a35b37028 Merge pull request #44674 from kshitijk4poor/fix/slack-reactions-plugin-registry-bookkeeping
+b2d151abe fix(tools): strip default from $ref nodes in tool schemas
+44bd47803 fix(plugins): credit shared hook/middleware/tool names to every plugin
+889a13696 fix(plugins): clear _plugin_platform_names on force-rediscover
+82d570165 fix(slack): ack reaction lifecycle events
+c57417005 Merge pull request #44664 from kshitijk4poor/salvage/slack-plugin-action-handlers
+e4c168b1f chore: map bcsmith528 contributor email for attribution
+08e8bedae fix(gateway): keep plugin action wrapper signature to (ack, body, action)
+62e937bf2 feat(plugins): expose register_slack_action_handler API
+24f74eb88 fix(desktop): make file-preview source + markdown selectable (#44648)
+6e41ca956 fix(desktop): bundle JetBrains Mono for the terminal pane (#44642)
+6db65e687 Merge pull request #44627 from NousResearch/bb/desktop-tool-row-copy-affordance
+09bcf5a93 fix(desktop): move tool-row copy control into expanded body
+4d67ac617 Merge pull request #44596 from NousResearch/bb/desktop-rtl-bidi
+6c00077d3 feat(desktop): auto-detect RTL/bidi text direction in chat
+9e484f052 Merge pull request #44559 from NousResearch/bb/persistent-terminal-env
+ab06ef8ed fix(coding): teach agents terminal env state persists
+afe53708e Merge pull request #44545 from NousResearch/hermes-worktree-code
+5affecb44 fix(mcp): capability-gate tools/list so prompt-only MCP servers can connect (#44550)
+96cc7ee1e fix(coding): don't provide worktree root in context
+880107ab2 Merge pull request #44529 from NousResearch/bb/desktop-profile-fallout
+4ddb03390 fix(desktop): collect + persist API key for custom OpenAI endpoints (#43896)
+c6007e5c1 Merge pull request #44534 from NousResearch/bb/approval-allow-permanent
+e2145a5c9 fix(ui-tui): stabilize embedded dashboard chat gateway (#44528)
+55a18e686 chore(approval): tighten allow_permanent comments + DRY the no-always opt set
+b097d7b03 refactor(desktop): use native fetch in dashboard-token
+cc726aad6 refactor(desktop): fold served-token adoption + foreign-backend refusal into one helper
+81436e143 fix(approval): carry allow_permanent to TUI + desktop approval prompts
+9ff0ba082 fix(desktop): prevent backend port-squat boot loop and pickPort self-collision
+e3ed7722b fix(desktop): refuse a foreign backend's session token after readiness
+7a2d498b9 fix(desktop): route profile session reads
+e96fe06e4 fix(desktop): use served dashboard token for websocket auth
+9102d4a58 fix(dashboard): show Windows 11 in host panel (#44511)
+d221e369b fix(desktop): recover from transient assistant-ui index-lookup crash (#44493)
+b1fe2107d fix(desktop): keep named-profile desktop backends per-profile (#44510)
+73969771a fix(desktop): discover MCP tools for dashboard /api/ws backends (#44512)
+2ee69d057 fix(skills): let ClawHub index build walk past the 12s browse budget (#44500)
+021ed6914 docs: finish Automation Blueprints terminology rebrand (#44470)
+6c752ca3a refactor(agent): tighten SUMMARY_PREFIX wording and fix stale doc references
+acb2954d8 fix(agent): freeze carveout-era SUMMARY_PREFIX for renormalization
+8f8cad7ec fix(agent): strengthen compression preamble against stale task execution (#41607)
+d5e2fbf24 fix(agent): frame compaction handoff sections as historical context
+484f484c2 fix(desktop): carve sidebar nav rows out of the titlebar drag region (#44453)
+114e26573 fix(plugins): don't cache a failed discovery sweep as discovered
+32a73010b test(web): cover keyless default surviving a failed plugin sweep
+93764b930 fix(web): guarantee the keyless web default registers even if discovery doesn't
+c3464ecf4 fix(discord): recover from runtime gateway task exits (#44383)
+e080365a7 fix(tui): new weird typeerror
+5e5308d34 fix(node): fix @types/node version
+08b1c44a5 fix(discord): extend bot-task cancellation to connect()'s generic exception branch
+020ef76cf fix(discord): cancel _bot_task on connect() timeout to prevent zombie client
+1544813bf chore(honcho): replace example Telegram UID with placeholder
+2708c33c7 docs(honcho): anonymize example peer name to alice
+13650ab7f fix(gateway): audio attachment note no longer steers the agent into punting
+23a7458ac docs(website): cover gateway identity mapping in Honcho feature page
+4e9be3ee3 test(gateway): cover document context note for PDF/DOCX vs text
+e7ae145ac fix(gateway): guide the agent to read attached PDF/DOCX instead of punting
+ce99a8112 fix(dashboard): suppress unicode-animations postinstall during npm ci
+743c55efa fix(desktop): stop file tree throwing "Cannot have two HTML5 backends" on remount (#43541)
+93a2f680f fix(desktop): preserve explicit hide-all choice in model visibility dialog (#43496)
+8505e9d66 fix(desktop): disable spellcheck on composer inputs (#44415)
+a4f179c50 fix(agent): steer GPT/Codex family to V4A for single-file edits too (#44411)
+cb29e8a82 refactor(cron): rebrand Cron Recipes -> Automation Blueprints
+3c489fda8 fix(commands): unpin /reset from Slack priority aliases — registry hit the 50-cap
+e8b757845 fix(cron-recipes): pre-release hardening — honest cadences, strict slot names, surface-aware UX
+e976faac7 feat(cron-recipes): /cron-recipe <name> seeds a conversational fill
+1593ca540 feat(cron): Cron Recipes — parameterized automation templates across every surface
+9a09ea69f feat(cron): Suggested Cron Jobs — one surface for proposed automations
+4d6a133a9 fix(agent): gate skill-index demotion behind the opt-in focus mode (#44387)
+c7bfc938d fix(dashboard): Config page header shows the switched profile's config.yaml path (#44374)
+9121834b3 fix(desktop): scope remote workspace defaults
+56a0f48ba fix(desktop): tighten remote filesystem wiring
+8878484f8 feat(desktop): wire remote filesystem browsing
+db79e9013 feat(desktop): add filesystem routing facade
+51f47f9a9 feat(desktop): add read-only remote filesystem API
+e71d74682 fix(mcp): avoid false failed startup status
+5508f4bc5 fix(cli): utf-8 decode for whatsapp-bridge npm install capture (sibling of #43790)
+b2043cf15 fix(tui): decode startup subprocess output as utf-8
+dca11b665 fix(mcp): preserve stdio argv passthrough
+ee1a744ac fix(agent): demote non-coding skill categories to names-only — never hide skills (#44342)
+52c7976f4 fix(whatsapp-cloud): review follow-ups for #43921
+2ecb4e62b Merge remote-tracking branch 'origin/main' into hermes/hermes-6b48295e
+9c051f57c fix(dashboard): Anthropic API Key entry checks ANTHROPIC_API_KEY, not Claude Code creds; hide deprecated tool-progress env vars (#44286)
+e24c935cf fix(bedrock): fall back to non-streaming InvokeModel when IAM denies InvokeModelWithResponseStream (#44293)
+b1af653bf fix(desktop): Harden local file tree paths (#43618)
+e37280355 fix(desktop): refresh session model metadata on switch (#43977)
+d0e017bac fix(gateway): gate oversized Telegram voice/audio before download (#44245)
+a09343cc9 feat(dashboard): SKILL.md editor on Skills page + attach-skill selector in cron modals (#44231)
+f456f302d fix(gateway): refuse to write service definitions with a temp-dir HERMES_HOME (#44267)
+8972a151a feat(cli,tui): show time since last final agent response on the status bar (#44265)
+a2d7f538d fix(delegate): stop subagent tool completion lines leaking into parent CLI display (#44223)
+9c16ca879 fix(dashboard): normalize model assignments + confirm-modal for backup import (#44237)
+4717989c1 fix(matrix): isolate room context and restore reliable inbound dispatch (#18505)
+73dd58499 fix(mcp): propagate HERMES_HOME override onto the MCP event loop (#44220)
+3edd09a46 fix(whatsapp): restart stale bridge processes instead of silently reusing them (#44205)
+875aa8f16 feat(dashboard): unify multi-profile management — one machine dashboard, global profile switcher (#44007)
+85503dcec Merge pull request #44038 from NousResearch/hermes/hermes-fb4ee8ce
+955fa4006 Merge pull request #44085 from kshitijk4poor/review/pr-43754-ssh-update
+0d3e2cc53 fix(desktop): deduplicate sidebar rows by compression lineage in mergeSessionPage (#43487)
+c94e93a64 Merge pull request #44084 from kshitijk4poor/salvage/windows-winget-stale-reg
+39f40ece7 Merge pull request #44074 from kshitijk4poor/fix/archive-compressed-session-lineages-salvage
+0edeee14c test(desktop): cover official-SSH remote detection for passive updates
+b4fbf7b93 Merge pull request #44082 from kshitijk4poor/fix/backup-staging-and-nested-skill-dirs
+9662b76d5 fix(install/windows): merge PATH in Update-ProcessPathForPackages instead of overwriting
+899acfe42 fix(install/windows): repair stale winget registration; refresh PATH after every package manager
+ed2b9e43c fix(backup): stage SQLite snapshots beside output zip in pre-update path too
+cedd9b6d4 fix(update): avoid SSH auth for passive official checks
+dd40600e0 fix(backup): stage SQLite snapshots alongside output zip and stop excluding nested hermes-agent skill dirs
+5e81113d0 chore: map dschnurbusch contributor email for attribution
+04b3f1953 fix(sessions): archive compressed conversation lineages
+b8e2c1657 Merge origin/main into salvage branch (resolve AUTHOR_MAP conflict)
+4829f8d2c Merge pull request #44047 from kshitijk4poor/salvage/desktop-stop-stale-session
+cb2c13055 fix(gateway): scrub _HERMES_GATEWAY from POSIX detached restart watcher too
+264ac72b6 fix(gateway,windows): preserve restart watcher env
+f38f7a387 fix(desktop): recover stale session before stop
+2450fd706 chore: add mvanhorn to AUTHOR_MAP
+0b5b7ddfd fix(cli): show quick commands in /help output
+fa7f24e89 Enable webhooks from dashboard page
+13f1efdd1 fix(gateway): collapse repeated terminal headers in consecutive tool progress blocks (#43968)
+4d22b8293 Merge pull request #43959 from NousResearch/hermes/salvage-composer-drafts
+419c8a98a Merge remote-tracking branch 'origin/main' into hermes/salvage-composer-drafts
+975edd414 fix(cli): omit --workspace when subpackage has its own package-lock.json (#42973) (#43986)
+d7d281fa3 feat(desktop): strict per-thread drafts on decoupled composer
+292192f7d refactor(desktop): tidy composer draft persistence
+c710868fb refactor(desktop): decouple composer from session lifecycle entirely
+3e74f75e4 feat(agent): coding-context posture across CLI/TUI/desktop/ACP (#43316)
+fdc0d1956 fix(desktop): make draft persistence actually fire — new-chat sentinel, reload flush, session-switch clears
+7d8d000b1 revert(cron): remove per-job profile support (PR #28124) (#43956)
+68ffedb6a chore(release): map Spaceman-Spiffy for #35586 salvage
+efcbbde48 refactor: keep anthropic_content_blocks in-memory only (no state.db column)
+7a1eed826 fix(anthropic): redact replayed tool inputs and broaden thinking-replay 400 recovery
+529bb1c3d fix(anthropic): strip output-only SDK fields from replayed content blocks
+aaccaada2 fix(anthropic): preserve interleaved thinking/tool_use block order on replay
+65ddc7c4a fix(desktop): retain composer attachments per session scope + guard programmatic drafts
+ad9012097 fix(dashboard): dedupe useNavigate import/declaration in ProfilesPage
+914befa9a feat(dashboard): profile-scoped skills & toolsets management
+3d14f01fd fix(desktop): debounce per-keystroke draft persistence writes
+18d61bd06 fix(desktop): persist composer drafts across reloads
+acd7932c0 docs: cross-link write-approval gate from skills, configuration, and slash-command docs (#43801)
+0a5762c78 fix(web): genericize free-MCP client identity per telemetry policy
+e0e257171 feat(web): Parallel-backed web search & extract — free Search MCP when keyless, v1 REST when keyed
+fe5496014 desktop: un-truncate the active slash/@ row so long descriptions stay readable (#43926)
+3ffbdfbcc desktop: registry-driven slash commands + first-class /resume & /handoff (#42351)
+bfcc9f92b Merge commit '6110aed9b' into feat/whatsapp-cloud-api
+615ad9792 fix(streaming): stop socket read timeout from preempting stale-stream detector (#43570)
+9dd9ef0ec fix(web): profiles page modal (#43858)
+4490c7cf8 fix: in-memory transcript blocks empty-session prune
+e96ca1a0d feat(sessions): drop empty sessions on CLI exit and session rotation
+d1383a6b1 fix(skills): widen HERMES_HOME-aware .env resolution to all sibling skills
+0a593f132 fix(skills/github): resolve .env via HERMES_HOME, not hardcoded ~/.hermes
+3b4c715e1 fix(telegram): stripped-text fallbacks, re-finalize skip, and tail-only delete guard
+da818510e fix(gateway): finalize best-effort delivery when stream consumer is cancelled
+590b3c0d7 fix(gateway): recover partial Telegram overflow streams
+88fcf0c8c docs(memory): clarify that memory does not auto-compact when full
+f7a6d6a6a test(cron): cover provider "custom" → providers.custom resolution
+acd4f34e6 fix(cron): resolve per-job provider "custom" to providers.custom instead of codex
+1e7316ced fix(desktop): use sudo callback without interactive env
+99feb0360 docs(honcho): demote pinPeerName to deprecated alias; document gateway identity tree
+d7dfeed6d feat(honcho-setup): replace deployment-shape prompt with gateway-gated identity tree
+bb5cb3283 refactor(honcho): canonicalize identity-mapping on pinUserPeer, migrate legacy key
+a8f404b29 fix(gateway): probe launchd domain instead of hardcoding user/<uid> (#40831)
+2d75833ab chore(release): map ianculling for #36087 salvage
+9f95f72b9 fix(agent): strip api_messages in thinking-signature recovery so the retry actually omits thinking blocks
+86e10dd87 fix(agent): route 'thinking blocks cannot be modified' 400 to recovery
+6110aed9b Suppress "Credit access paused" notice on free models (#43669)
+6de3963e3 fix(desktop): keep model runtime state per session (#43702)
+07ac18590 fix(ci): exit-4 forensics for vanishing test files in run_tests_parallel.py (#43646)
+3acf73161 Move folder creation into dialog
+dd60c49bb Add dashboard file drop upload panel
+6fe482192 Add dashboard file browser paths
+d986bb0c6 feat(dashboard): full-featured profile builder (model + skills + MCPs) (#39084)
+4cecb1a13 change(tooling): npm audit fix in website/
+90f4b3040 change(tooling): remove react-compiler eslint, update concurrently
+3bfbb3f2a change(tooling): typecheck in CI, update ts to 6
+a72bb0375 fix(docker): optimize image size — .dockerignore, drop dev deps, split build layers (#38749)
+47e77ae16 fix(curator): use shared atomic state writer
+4c797d0e2 fix(desktop): hide Windows console children launched by GUI
+189ffe736 test: port voice-reply suffix assertions, fix change-detector cap test, add AUTHOR_MAP entry
+2c1920822 feat(tts): add Gemini audio tag rewrite
+5718811de feat(tts): add Gemini persona prompt file
+af3c8b80b fix(tests): close pid-file read race in test_grandchild_reaped_via_pgroup (#43447)
+70d5d7e39 fix(memory,skills): repair write-approval inline prompt, gateway staging, and gateway /skills review (#43452)
+a5c32cdf3 fix(update): self-heal a venv left half-built by an interrupted install (#42172)
+15813336c fix(config): preserve original .env file mode in remove_env_value too (#43349)
+183d86b3e fix(openrouter): route reasoning_effort to verbosity for adaptive Anthropic models (#43436)
+cd9a9cd8e fix(gateway): Slack approval UX in threads — block-size overflow + typed-prefix instruction text (#43444)
+5d8c44a39 fix(docker): pre-install matrix deps in Docker image (#30399) (#42413)
+2f1951234 fix(cli): repair non-UTF-8 stdout/stderr on all platforms, not just Windows (#43439)
+f222bd26e Merge pull request #43430 from NousResearch/bb/desktop-tool-codicons-filled
+38273676e fix(desktop): carve sticky user bubbles out of the titlebar drag region
+c1308ebf3 style(desktop): filled SVG glyphs for in-thread tool icons
+fa32af886 fix: dedupe concurrent gateway restarts + surface restart outcome in onboarding UI
+984e69ff6 Auto-restart gateway after Telegram QR onboarding
+e80754647 style(desktop): render in-thread tool codicons as filled glyphs
+298bb93d3 feat(skills): show live per-source progress while browsing (#43398)
+eee1da45f fix(skills): bound ClawHub catalog walk to requested page on cold start (#43395)
+6a30cfca8 fix(gateway): stop typing before post-delivery callbacks (#37556)
+888bf9602 chore(release): add tomekpanek to AUTHOR_MAP
+383d44bc9 fix(web): rank explicit credentials above managed-gateway probe
+243cada15 fix(model): cover typed gateway /model path + async-safe pricing lookups
+af978ecb1 fix(model): require confirmation for expensive model selections
+4eadef18a fix: guard role_authorized check against MagicMock test sources
+099146fed chore: add AUTHOR_MAP entry for PR #33958 contributor
+e5580f43c fix(discord): propagate role_authorized flag so DISCORD_ALLOWED_ROLES works end-to-end
+5a4297a11 fix(model_metadata): prefer hardcoded 1M for MiniMax M3 over stale models.dev probe
+aea0b7397 test(discord): cover voice timeout under voice-off mode
+311900842 fix(discord): don't auto-disconnect voice when reply mode is off
+105625d65 fix(skills): honour overall_timeout and bound ClawHub catalog walk
+2ce3ae3d1 fix(error-classifier): don't misclassify unsupported-param 400s as context overflow
+19c07c403 fix(params): send max_completion_tokens for newer OpenAI families on custom endpoints
+ab5500863 chore: add AUTHOR_MAP entry for OndrejDrapalik
+1c055a4c5 fix(xai): accept Grok Build code during loopback wait + tiny screenshot guard
+095f526b1 refactor(memory,skills): replace tri-state write_mode with boolean write_approval (default off) (#43354)
+9ca969734 fix(gateway): return tuple from voice transcription on placeholder caption (#42090)
+63a421d4c fix(dashboard): _require_token endpoints all 401 behind the OAuth gate (#42578)
+e4a1b35a3 fix(config): preserve original .env file mode instead of unconditionally tightening to 0600 (#33699)
+ea7981eba fix(dashboard): point webhook-disabled hint at Channels page (#43324)
+f1b851967 Merge pull request #43322 from kshitijk4poor/fix/langfuse-redact-base64-data-uri
+f8fd30942 fix(cli): prevent duplicate one-shot finalize on interrupted cleanup (#43320)
+1967c590e chore: add AUTHOR_MAP entry for xiaoxinova
+702f4df19 Repair cron ownership on container restart (#41976)
+009201549 Merge pull request #43323 from kshitijk4poor/fix/skill-view-frontmatter-name-lookup
+9caa12f4e fix(skills): resolve skill_view by frontmatter name when dir name differs
+464276228 fix(langfuse): redact base64 data URIs instead of truncating into invalid base64
+bf7abc2f7 Merge pull request #43292 from NousResearch/bb/vscode-marketplace-themes
+d03cdd63e fix(cli): run one-shot query cleanup before lease release (#43036)
+96af61b6e feat(memory,skills): approve/deny gate for memory + skill writes (#38199)
+7803cbfbb style(desktop): use the nous overlay surface (--stroke-nous + --shadow-nous) for the HUDs
+45e1689c0 fix(desktop): apply the shared HUD tokens to the marketplace submenu
+fdc90346e chore(skills): move red-team skills (godmode, obliteratus) to optional-skills — Anthropic classifier (#43221)
+f082b4ec5 fix(ci): make parallel runner's exit-4 retry robust for newly-added test files (#42994)
+833410e02 feat(desktop): theme the terminal ANSI palette + restyle the Cmd-K / Ctrl-Tab HUDs
+6b330522e docs(agents): add Design Philosophy + Contribution Rubric to AGENTS.md (#42641)
+1770263cc fix(desktop): honor default project directory for new sessions (#43234)
+33a5bfa3c Merge remote-tracking branch 'origin/main' into bb/vscode-marketplace-themes
+8f73d0d94 feat(desktop): resizable VS Code-themed terminal pane + palette polish (#42521)
+27a321157 feat(desktop): install any VS Code theme from the Marketplace
+5cf6e28a2 fix(gateway): auto-start after container restart via planned-stop marker (#42675) (#43236)
+b4170f3ac fix(cron): don't strict-scan script-injected output in no-skills jobs (#43223)
+7df3aa34b fix(dashboard-auth): warn when public_url override is silently rejected (#43214)
+b96bd4808 feat(desktop): open any chat in its own window (#43219)
+d33965396 feat(tui): include session name in the terminal titlebar (#43188)
+258d24039 fix(desktop): scope thinking disclosure pending state (#43197)
+ab5f1a1f1 feat(desktop): Mac-style session switcher (^Tab / ^⇧Tab / ^1-9) (#43111)
+8bb652955 fix(desktop): sidebar sections never overlap — two-mode CSS scroll + collapse/cap groups (#43147)
+29036155c fix(terminal): lazy-parse docker env config (#42733)
+8b84d8222 fix(desktop): send on Enter from live editor text, not stale composer state (#39639)
+93340fa3c fix(tui_gateway): honor target profile's terminal.cwd on desktop profile switch (#40892)
+59ea2f98e fix(desktop): always show the Manage-profiles overflow (#42871)
+aecdacb11 Merge pull request #43109 from NousResearch/fix/desktop-remote-attach-drops
+7ffc216bc fix(agent): make a binary @file: reference actionable instead of a dead end
+218452b05 fix(state.db): recover from malformed sqlite_master so hidden sessions reappear (#43149)
+29147afd6 fix(desktop): friendlier toast when a remote attachment exceeds the 16MB cap
+b021497bc fix(desktop): show a staging spinner in the edit composer while OS drops upload
+891c9a682 fix(desktop): close eager-upload races flagged in review
+72154ad87 (upstream/hermes-ts6) perf(ci): cache uv + use uv sync in tests workflow
+153060e20 fix(desktop): render optimistic image thumbnails from in-hand base64
+4906dcfc2 fix(desktop): stage dropped files into the remote session workspace
+57c671499 fix(models): keep curated Anthropic aliases in /model picker (#43103)
+a5d05cf30 fix(nix); don't run .#fix-lockfiles
+68a997fed add website links to readme for seo
+49dd776d8 Merge pull request #43041 from NousResearch/fix/fable-anthropic
+d7886da08 add Fable 5 to model list for Anthropic provider
+02f878ec5 docs(windows): correct native data dir to %LOCALAPPDATA%\hermes (#42856)
+8d71c3891 fix(desktop): rebind sessions after websocket reconnect (salvage of #41740) (#43004)
+46fedef07 fix(openrouter): never send reasoning field for adaptive Anthropic models (#43012)
+ba44de06d fix(install): self-heal a stuck Electron download (salvage of #42894) (#42998)
+5750d058f fix(tests): use cross-platform pytest-timeout method (#39881)
+1febb0824 fix(anthropic): default new Claude models to the modern thinking contract (#42991)
+39b76d901 fix(packaging): ship optional-mcps catalog in wheel and sdist (#39859)
+52f7e24a7 feat(tui): interactive Plugins Hub overlay for enable/disable
+b8eede7bd fix(cli): /plugins shows installed-but-not-enabled plugins
+967c325da fix(models): read OpenRouter live context_length before hardcoded catch-all (#42986)
+f6f573eba feat(plugins): install from a subdirectory within a repo (#42963)
+ff9c110d5 feat(models): add anthropic/claude-fable-5 to openrouter + nous curated lists (#42979)
+c4811c382 fix(desktop): pad app icon to Apple grid so dock size matches peers (#42946)
+c6dc2fcd2 fix(desktop): release profile backends before delete (#42613)
+f6416f50f fix(deps): bump urllib3 and PyJWT to clear CVEs (#40179)
+92dfd70d6 fix(photon): production hardening for the gRPC-native iMessage channel (#42732)
+b5421f4ba fix(deps): declare packaging as a core dependency so it ships everywhere (#40522)
+d04616964 fix(desktop): local-only recents, per-platform sidebar sections, and Ctrl+N regressions (#42537)
+57775e9e1 test(agent): cover char-based output-cap overflow parsing (#42741)
+3a74b7521 fix(agent): recover from char-based output-cap overflow (#42741)
+24a934295 test(yuanbao): add missing patch import to pipeline tests
+ffcd9d7ac refactor(yuanbao): consolidate media resolution into dedicated pipeline middlewares
+be2f739e9 test(desktop): cover sleep/wake session recovery in use-prompt-actions
+72f522d46 fix(desktop): recover session after sleep/wake gateway restart
+cb4cc08b0 fix(codex): record app-server token usage in session accounting
+85852b71d fix(nemo-relay): preserve downstream errors in adaptive execution (#42691)
+8d99b5bc4 fix(gateway): cap terminal code-block preview in non-verbose mode (#42729)
+a38cc69bc fix(terminal): complete sane PATH entries on POSIX (salvage of #35614) (#42653)
+76f89d66d fix(test): track TERMINAL_CONFIG_ENV_MAP after env-sync consolidation (#42695)
+f8adefdeb fix(tui): apply terminal backend config before launch
+dbbd1d4d0 feat(desktop+gateway): remote-gateway file attachments via file.attach
+e687292eb feat(models): persist Nous recommended-models to disk; fall back on Portal failure (#42628)
+c4066091c feat(models): add laguna-m.1 + nemotron-3-ultra to curated OpenRouter list (#42629)
+50ad191a8 test(hermes_cli): harden concurrent-gate fixture against partial-import race (#42626)
+520b59db1 fix(tui): use canonical get_fallback_chain for parity + map author
+4b073d090 fix(tui): preserve fallback provider chain
+dbf2470d4 feat(photon): Add voice message support to Photon adapter
+9fb83eaa2 fix(photon): bump spectrum-ts to ^1.18.0 and always install latest on setup
+033765890 fix(photon): migrate user API calls to Spectrum backend
+b58ff9345 feat(photon): persist and display user phone numbers in status
+2130ef68b fix(photon): Enable group flattening in Spectrum config
+637cf94be fix(photon): strip markdown and add send retry logic
+9351cbafa fix(gateway): auto-deliver image_generate output as native media (#42616)
+18ead8827 test: update docker preflight assertion for stdin=DEVNULL kwarg
+dba6380ca test: guard OAuth setup-token stays interactive + marker exemption
+ba622d44e chore(release): add AUTHOR_MAP entry for m4dni5
+2c1aaa9cb fix: keep interactive OAuth setup-token inheriting stdin
+8bb60ff03 test: add pytest guard for subprocess stdin= in TUI-context code
+bddab61bc ci: add subprocess stdin= regression check for TUI-context code
+d1f23bb2d fix: prevent TUI gateway stdin EOF crash across all TUI-context subprocess calls
+54318c65b feat(models): seed model-catalog disk cache from checkout on update (#42614)
+c1927d234 fix(desktop): set tsconfig lib/target to ES2023 for findLast/findLastIndex
+3705625b7 feat(gateway): render terminal commands as bare fenced code blocks in chat (#42576)
+3dcfbbfc4 chore(release): add underthestars-zhy to AUTHOR_MAP
+3b983e779 fix(photon): add home channel env seed and simplify space resolution
+0d25cae04 fix(photon): remove reply-to support and fix typing API
+e79e44af7 fix(photon): use spectrum-ts reply builder for threaded messages
+fdf48c63c fix(photon): wrap text sends with spectrumText helper
+064665688 fix(photon): support E.164 and DM GUID targets for home channel
+92179352f feat(photon): auto-configure allowlist and cron channel on setup
+e9b26c7c8 style(photon): Colorize iMessage number box in setup output
+84e4b4b9a fix(photon): use per-user assigned line for agent iMessage number
+314af28e8 feat(photon): download and inline inbound attachments
+b3aef57f2 refactor(photon): use TYPE_CHECKING for httpx import and fix client ref
+4e4d27875 feat(photon): gRPC-native iMessage channel (no webhook)
+c3420d91a chore: add jooray to AUTHOR_MAP for salvaged simplex PR #27978
+0c2e81df0 feat(simplex): groups, native attachments, text batching, auto-accept
+a46462ec6 fix(cli): persist custom --portal-url to .env on dashboard register (#42435)
+b23184cad fix(api-server): bind request session context for tools
+52ae9d9f0 feat(dashboard): make `hermes dashboard register` idempotent (#42455)
+1e5ff4a57 fix(hermes-ink): disable mouse tracking on raw-mode teardown to stop SGR leak (#42527)
+6a8dda171 Merge pull request #42515 from NousResearch/fix/desktop-debug-report-links
+e0f6a35ac fix(desktop): render debug-report paste URLs as real clickable links
+b5f8996cc test(cli): exercise real _prompt_text_input for native-Windows confirm deadlock
+714183530 test(cli): convert stale win32 stdin-fallback tests to the modal contract
+ab98818e5 fix(cli): use the confirm modal on native Windows instead of deadlocking input()
+d66bac5a1 test(cli): failing regression test for native-Windows confirm deadlock (#33961)
+300371c3f chore: add AUTHOR_MAP entry for ruangraung (PR #42308 salvage)
+f4531feee fix(telegram): improve MarkdownV2 edit fallback and fix _strip_mdv2 bold handling
+6d2732e78 fix(gateway): apply MarkdownV2 formatting on progress message edits
+aa424e51a refactor(doctor): fold custom-provider vendor-slug check into one predicate
+732ababa1 fix(doctor): allow vendor slugs for named custom providers
+421226e40 fix(gateway): stop terminal progress from posting the full command to messaging chats
+37561c214 fix(photon): use allowlisted device client_id + validate token before save
+4615e08d3 feat(photon): wire outbound media via spectrum-ts attachment() (#42397)
+5e9d7a766 fix(skills-hub): stop shipping a degenerate index when GitHub taps collapse (#42347)
+639c1e363 feat(sessions): add optional max session cap
+1e3b3dfab Merge pull request #40560 from kamonspecial/fix/langfuse-usage-sanitized-response
+09a6a2ddd fix(desktop): stream the transcript while the window is backgrounded (#42399)
+d3992d1a2 Merge pull request #42331 from mnajafian-nv/fix/nemo-relay-adaptive-config-shape
+1db79bfe1 Merge branch 'main' into fix/nemo-relay-adaptive-config-shape
+d6c11a457 test(run_agent): fix racy ordering in test_concurrent_handles_tool_error (#42356)
+3f1758d2e Merge pull request #41551 from mnajafian-nv/fix/hermes-plugin-openinference-finalization
+cf4963037 Merge branch 'main' into fix/hermes-plugin-openinference-finalization
+9fd3d5cf8 Merge pull request #42380 from kshitijk4poor/chore/author-map-mnajafian
+a1cb84aca chore(release): add mnajafian-nv to AUTHOR_MAP
+754154a9c fix(tests): retry per-file pytest subprocess once on exit-4 when the file exists
+186651857 feat(photon): group-chat mention gating for full channel parity
+d7f42e368 feat(photon): full channel parity — gateway setup, pairing, PII redaction, doc fixes
+630318e95 refactor(photon): fold device login into setup, drop standalone login verb
+8f89c4615 chore(photon): clean up ty type-checker warnings from lint-diff bot
+083d8b2d6 fix(photon): collapse credential summary to single-emit literal-blob
+6a0cc9bf9 fix(photon): suppress CodeQL clear-text-logging false-positives in auth.py
+2ee7abf27 fix(photon): emit credential summary via callback so no tainted value escapes auth.py
+55fb422f6 fix(photon): isolate ALL secret-touching prints behind auth.py helpers
+91db0ab42 fix(photon): clear remaining CodeQL clear-text-{logging,storage} alerts
+3a0f6ac3d fix(photon): satisfy Windows footgun + CodeQL checks
+5b4e431e8 feat(gateway): add Photon Spectrum (iMessage) platform plugin
+6e7033bb4 fix(desktop): don't drop the focused chat's own stream when unscoped (#42359)
+e88116256 fix(update): scope git fetch to target branch
+2f510ca8e fix(deps): align anthropic extra pin with lazy pin + guard whole pin surface (#42335)
+c78b3e1d3 fix(auth): add Codex OAuth accounts as distinct pool entries
+761b744ab fix(auth): preserve independent Codex pool entries on re-auth (#39236)
+c9094f5e5 fix(stream): don't report dropped mid-tool-call streams as output truncation (#42314)
+89d380261 fix(approval): resolve Hermes home at detection time, not import time
+b0efe1d64 fix(approval): gate resolved Hermes config paths
+96fd9d497 fix(desktop): stop running Hermes.exe locking win-unpacked before Windows pack (#42100)
+021d1034d fix(nemo-relay): align adaptive config with tool_parallelism mode
+abcf996b1 feat(windows): enable dashboard /chat tab via ConPTY (win_pty_bridge) + tests (#42251)
+c6d27addf fix(deps): align aiohttp extras pins with lazy Slack pin (3.13.4)
+5916248dc chore: add AUTHOR_MAP entry for rbrtbn (salvage #25939)
+550b72dd8 fix(cli): gate tool-rendering paths with tool_progress_mode, not quiet_mode
+4129092fd fix(cli): strip OSC 8 hyperlink sequences in ChatConsole output
+8e4c447e5 fix(gateway): prevent duplicate user messages in state.db
+9b1e0d6f7 feat(desktop): assignable themes per profile (#42286)
+395ed9189 fix(desktop): keep a just-finished session visible after switching away (#42285)
+a38003be3 Merge pull request #42143 from kshitijk4poor/salvage/tui-slash-worker-leak-35626
+365813a72 fix: resolve rebase conflict in _teardown_session worker cleanup
+ae94ed172 fix(tui-gateway): reap leaked slash_worker sessions on disconnect + active_list liveness (re-scoped onto current main)
+9c9d9113a fix(auth): auto-detect OpenRouter credential from the pool, not just env (#42263)
+de80d28f3 fix(desktop): require session ids for scoped gateway events (#42178)
+a77efada5 refactor(cli): extract 18 model-flow wizard functions into model_setup_flows (god-file Phase 2)
+55b83c3d9 refactor(agent): extract run_conversation post-loop tail into finalize_turn (god-file Phase 1)
+a706a349b refactor(gateway): extract authorization cluster into GatewayAuthorizationMixin (god-file Phase 3)
+094aa85c3 refactor(cli): extract agent-construction cluster into CLIAgentSetupMixin (god-file Phase 4)
+cef00ae60 fix(tui): handle Windows PTY stdin and detached WS frames (#41953)
+74744795a docs(tui): correct HERMES_TUI_GATEWAY_URL — dashboard-internal, not remote-attach (#42162)
+399b8ee5f fix(anthropic): strip Responses-only kwargs before Messages SDK call (#31673) (#42155)
+47d5177a7 fix(plugins): thread-safe lazy-singleton helpers; fix honcho TOCTOU (#24759) (#42150)
+74239b494 i18n(desktop): translate backend update apply status messages
+b000e05b1 fix(desktop): don't claim the backend update succeeded when it never returns
+cd030f5f4 fix(desktop): close the backend update overlay on success; error on no-return
+81647458c fix(desktop): recover the backend update overlay after the remote restarts
+9b2a64fa6 fix(desktop): reflect env-override remote in gateway connection state
+47518bc91 fix(desktop): check backend updates when the connection becomes remote
+cfaa46fca fix(desktop): pre-check backend updates in poller; client button first
+56be1a63a fix(desktop): split client and backend into two distinct update buttons
+9c264555b fix(desktop): name the update target in the overlay; honest no-changelog copy
+87ac7cac1 fix(dashboard): log update changelog against origin/main, not @{upstream}
+64da518db feat(desktop): remote update overlay sourced from backend
+ed1e2533b feat(desktop): show client and backend versions in status bar when remote
+228414704 docs: document commits field on /api/hermes/update/check
+9e360681f feat(dashboard): return recent commits from /api/hermes/update/check
+fd1e7c2bc fix(tui): install the process.on('exit') terminal-mode backstop (#42165)
+7230fcb7f revert(nix): drop the cp patchPhase workaround from #41867 (#42151)
+728612c29 fix(observability): recover after plugin-config clear failure
+4219a91df fix(nix): make config.yaml group-writable under addToSystemPackages (#41940)
+a3fca26c5 fix(tui): close slash_worker inside _finalize_session (defense-in-depth, #38095) (#42149)
+5e06c9ffe fix(agent): clear _session_messages in AIAgent.close() (#42123)
+cb13723f5 fix(pty-bridge): mark os.killpg/getpgid windows-footgun-ok (POSIX-only module)
+8cb1908e1 chore: map paulb26 in AUTHOR_MAP for #24135 salvage
+8b6a8f667 feat(slash-worker): self-terminate on parent death via create_time watchdog
+b31c6c33b fix(pty-bridge): terminate PTY process groups on teardown
+e9c1e757f fix(gateway): release evicted agent clients to stop RSS leak (#29298) (#41974)
+3d029a53e fix(gateway): close residual memory-leak sites under heavy scheduled workload
+400e6e43c test(gateway): de-flake concurrent-compression lock test with a barrier
+b99c6c427 Merge #42076: nested category plugin discovery + alias-normalized enable/disable (#41066)
+2b89afec7 fix(plugins): alias-normalize enable/disable for nested category plugins (follow-up to #41076)
+c3055d618 Merge pull request #41984 from kshitijk4poor/salvage/6600-stale-streaming-worker
+f96eb857a chore: add kristianvast to AUTHOR_MAP
+d55304c39 fix(gateway): transcribe voice messages during active agent runs
+00c46b8ff test(tui): cover heapdump opt-in gate + retention; add AUTHOR_MAP
+8ae0d054f fix(tui): guard automatic heap dumps against disk fill
+dd0d1222a fix(agent): don't retry interrupt-induced transport errors (cascading-interrupt hang)
+aa6f2775f fix(memory): run end-of-turn sync off the turn thread (#41945)
+a5c12f5f5 fix(install): move broken checkout aside instead of deleting it
+5d7abf911 test(install): cover commit-less checkout handling (#40998)
+fc0900d12 fix(install): re-clone interrupted (commit-less) checkout instead of failing
+0904bc7ea refactor(cli): extract 32 slash-command handlers into CLICommandsMixin (god-file Phase 4)
+4eb897239 Merge pull request #33817 from sweetcornna/fix/28503-busy-input-fifo
+039fbb41f fix(desktop): show newly configured model providers (#41545)
+15c99b437 fix(cli): set PYTHON env for node-gyp native builds on NixOS (#40690)
+7a5827c8b test: repoint percentage-clamp source guard to gateway/slash_commands.py
+de5fe2fa7 test(gateway): repoint slash-command mocks after mixin extraction
+619bd7827 refactor(gateway): extract 42 slash-command handlers into GatewaySlashCommandsMixin (god-file Phase 3b)
+02a4d6695 fix(auxiliary): retry transient transport error once before fallback (#16587)
+410707612 Merge pull request #41155 from kshitijk4poor/fix/cli-modal-direct-invalidate-41098
+4d18717b6 fix(gateway): drop --replace from systemd unit templates (#41892)
+d02a59b67 fix(nix): cold npm builds + fix-lockfiles real-build verification + auto-fix workflow (#41867)
+e45b74583 fix(file-tools): reject sentinel TERMINAL_CWD; anchor worktree edits before live cwd exists (#41861)
+e02f4c03c fix(gateway): abort --replace when old PID survives SIGKILL
+3714caa1b fix(session): follow compression continuations for transcript reads
+329c33dac fix(terminal): read cwd overrides under raw task_id after container collapse
+d759c13c0 chore(salvage): lint fix + AUTHOR_MAP for desktop source-folders PR #40272
+694adec63 Smooth desktop sidebar drag sorting
+f0fcaa1e5 Preserve dragged order inside source folders
+0f500fc41 Render grouped sessions when local list is empty
+3fc67b733 Persist desktop sidebar drag order
+ede4f5a4a Show messaging source folders in desktop sessions
+9d6992ee8 Show platform sources in desktop sessions
+1c68f6f81 refactor(gateway): extract kanban watcher loops into GatewayKanbanWatchersMixin (god-file Phase 3)
+6459b3d99 fix(terminal): collapse CWD-only overrides to shared container
+1a626470c refactor(cli): promote 9 closure handlers to top-level + extract their parsers (god-file Phase 2 follow-up)
+524453dab refactor(agent): consolidate inner-retry-loop recovery flags into TurnRetryState (god-file Phase 1b)
+4d926f248 chore(release): add AUTHOR_MAP entry for rodboev
+648706936 test(gateway): add compression session_id rotation integration tests (#34089)
+39c4ac3af chore(release): add AUTHOR_MAP entry for JimStenstrom
+cb5c24e37 fix(agent): sync logging session context on compaction id rotation
+8e223b36e fix(curator): protect load-bearing built-in skills from archival/consolidation (#41817)
+777dc9da6 feat(acp): emit session provenance metadata for compression rotation (#41724)
+240c5d454 chore: map martin.alca@gmail.com -> draix in AUTHOR_MAP
+132d6fe6d fix(volcengine): strip XML attribute fragments from tool_use.name (#33007)
+f5bd09af4 refactor(acp): share interrupt-sentinel prefix, simplify guard
+9b631e4ae fix(acp): suppress cancel interrupt sentinel
+2789bf4e2 fix(auxiliary): route Codex Responses path through shared converter (#5709)
+568e12761 refactor(cli): extract 25 more subcommand parsers into hermes_cli/subcommands/
+4da45e872 refactor(cli): extract profile + gateway/proxy parsers into hermes_cli/subcommands/
+b2e605324 refactor(cli): extract hermes cron parser into hermes_cli/subcommands/ (god-file Phase 2)
+54870847c refactor(agent): extract run_conversation prologue into agent/turn_context.py
+86c537d20 fix(memory): instruct in-turn consolidation + retry on overflow (#41755)
+2a10da3a1 fix(gateway): keep /model + /reasoning overrides on topic recovery & compression splits
+b8469a81e fix(weixin): add rate-limit circuit breaker
+2e6286278 fix(telegram): use get_running_loop in polling-conflict retry reschedule (#41716)
+b5f7a1f29 chore(release): add basilalshukaili to AUTHOR_MAP
+cca3b77a4 fix(compression): clear _previous_summary on session end (defense-in-depth)
+8513a6aec fix(compression): guard against cross-session stale _previous_summary contamination
+ad8e57793 fix(hermes_time): implement reset_cache() referenced in docstrings (#41728)
+540801336 fix(gateway): isolate DM sessions on user_id when chat_id is absent (#41764)
+a77bc2c08 fix(compression): disable compression on background-review fork to prevent cross-turn stale-parent fork (#41708)
+48ae8029a fix(delegate): resolve custom-endpoint subagent pools by endpoint identity (#41730)
+bddc5fd08 fix(desktop): fail loudly instead of blank-paging when the renderer bundle is missing (#41729)
+53a2ac8f2 fix(desktop): unpack dist/ from asar so dashboard static files are servable
+ace4b722d feat(skills): add simplify-code skill — parallel 3-agent code review and cleanup (#41691)
+0c67d4015 chore(release): map islam666 for as-is salvage batch
+78e2101cd fix: reap zombie subprocesses in web_server action status and meet_bot cleanup
+e53b74c39 fix(dist): stop USER_OWNED_EXCLUDE from filtering nested directories
+09a554862 fix(weixin): refresh typing ticket on expiry to prevent stuck indicator (#38085)
+2e61de063 fix(model_metadata): consult DEFAULT_CONTEXT_LENGTHS before 256K fallback on custom endpoints
+f1d3afb15 fix(profiles): skip 'default' in named profiles scan to prevent duplicates
+9513793ad fix(vision): proactive downgrade for providers rejecting list-type tool content (#41072)
+41f071428 fix(vision): honor custom_providers per-model supports_vision (#41036)
+18c085b1a fix(gateway): normalize optional systemd directives in stale-check (#41119)
+b18490b89 fix(compaction): prevent infinite loop when transcript fits in tail budget
+38d1a414a chore: add islam666 to AUTHOR_MAP for salvaged PR #39624
+09ec26c66 fix(ollama): set default_max_tokens for custom/Ollama provider
+ab0a6270c fix(slack): align thread_ts check with is_thread_reply invariant (Copilot #15464)
+133e0271e fix(slack): scope top-level channel messages by channel-only when reply_in_thread=false (#15421)
+b5a457c03 fix(desktop): persist zoom level via renderer localStorage (#41747)
+d65b513f2 feat(desktop): hover-reveal collapsed sidebars as fixed overlays (#41670)
+86e5efb0a Preserve Telegram onboarding fallback errors
+ba2901090 Use httpx for Telegram onboarding worker calls
+e3b8b6d32 feat(hooks): expose thread_id and chat_type in agent:start/end context (#41672)
+fa42ac094 feat(desktop): Shift+click the status-bar zap to toggle YOLO globally (#41666)
+30c791361 fix(api_server): report hermes version on /health and /health/detailed (#40620)
+d3b670e63 docs(codex): document --sandbox danger-full-access for gateway bubblewrap failures (#40619)
+b97cd81c7 refactor(insights): drop dead pricing/duration wrappers, call usage_pricing directly (#40618)
+ad399b922 docs(update): document updates.* config keys (pre_update_backup, backup_keep, non_interactive_local_changes) (#40617)
+2aa316ec9 docs(windows): fix Get-Command PATH guidance to venv\Scripts\hermes.exe (#40613)
+4ce9caed0 fix(tui): type execFileNoThrow stdio/ChildProcess and make memoryMonitor critical test heap-independent (#40612)
+6bdc4c023 test: skip curses tests on Windows where _curses is unavailable (#40611)
+628780b4f fix(desktop): pin empty PostCSS config so Vite stops walking up the home tree (#40609)
+c50fb560e Merge pull request #40433 from xxxigm/fix/desktop-chat-autoscroll
+69a293b41 hardening(todo): bound TodoStore item content length and count
+9c5d1afbe chore: add giladbau to AUTHOR_MAP for salvaged PR #20182
+ae82eed2b fix(gateway): use OGG for Telegram auto TTS
+cb83149dc fix(yuanbao): bound ws.close() so an idle server can't stall shutdown ~5s (#40607)
+2b119baac docs: add Urdu translation of README (#40578)
+09d66037f fix(hindsight): send only new-turn delta on append retains instead of whole session (#40605)
+dde9c0d19 feat(gateway): render terminal tool calls as native bash code blocks on markdown platforms (#41215)
+e029b7597 feat(desktop): stop the chat viewport from following streaming output (#41414)
+1c7ae46f0 chore(release): map AlchemistChaos co-author email for #40135 salvage
+cadb74ada fix(desktop): recover chat after sleep/wake by revalidating a stale remote backend
+ecd4679d8 fix(observability): preserve direct fallback until plugin-config init succeeds
+9d61076f8 fix: flush plugin-config OpenInference when the final session closes
+c98637723 Merge pull request #41482 from kshitijk4poor/salvage/searxng-config-env-34306
+7df81d055 fix(web): make _has_env config-aware so SEARXNG_URL auto-detect honors Hermes config
+2ee8c983c fix(web): honor Hermes config-aware SEARXNG_URL lookup
+0c0fbf763 Merge pull request #41430 from helix4u/fix-url-tools-unicode-normalization
+8e71b5136 fix(cli): paint approval/clarify/sudo/secret modal prompts directly, not via the throttle (#41098)
+f3af489ec install.sh: hint at root-owned npm cache when desktop npm install fails (#39688)
+333f01bc7 fix(tools): percent-encode non-ascii URL components
+1892e22ac fix(skills): browse shows full catalog, not first 5000 (#41413)
+16786f3bb feat(desktop+gateway): remote media relay — attach images/PDFs and display gateway images over the network
+20fd0bde5 feat(desktop): full tool-backend config (pickers + per-backend settings) in Settings (#41232)
+0c48b7165 hardening(api-server): scan cron prompts on REST create/update for parity with the agent tool
+af08c43f3 fix: skip MCP preflight content-type probe on reconnect when already ready (#40604)
+76f01780f fix(kanban): sweep deferred scratch parent on non-scratch child completion + tests
+9405cd081 fix: defer scratch workspace cleanup when task has active children (#33774)
+cb3e41e2f feat(onboarding): opt-in structured profile-build path on first contact (#41114)
+d87f29397 feat(compression): temporal anchoring in compaction summaries (#41102)
+9dbad1990 test(discord): align clarify/model-picker tests with fail-closed component auth (#41338)
+a317e5493 chore(release): map Dusk1e and LaPhilosophie for approval fail-closed salvage (#33844, #33866, #30964)
+f6f363662 fix(discord): fail closed for component button auth when no allowlist set
+3fa15b33d fix(feishu): fail closed for update prompt card actions
+410cb743b fix(slack): re-check gateway auth on approval and slash-confirm buttons
+2912d9437 fix: guard int(os.getenv()) casts against malformed env vars (#40598)
+e2cc24e33 fix: respect Honcho env var fallback in doctor and honcho status
+fa8fd513e chore(release): add synapsesx to AUTHOR_MAP for #40495 salvage
+f10a330ae fix(research): keep tool_call/tool_response pairs intact when compressing trajectories
+490c486ff fix(simplex): accept display name in SIMPLEX_ALLOWED_USERS
+9d72680ca fix(desktop): make the running-turn timer per-session (#41182)
+1a4010edf test(approval): regression for shell-escape denylist bypass (#36846, #36847)
+621bf3a87 fix(security): strip shell escapes in denylist normalizer; fail-closed on missing approval module
+1fb99b1f2 fix(stream+output-cap): guard empty streams and parse OpenRouter output-cap errors (#40589)
+02aad08ac fix(desktop): bootstrap falls back to installed agent install.sh on GitHub 404
+9e6310952 feat(dashboard): change UI font from the theme picker, independent of theme (#41145)
+136dae779 fix(cli): return bool (not None) when a destructive-slash confirmation is cancelled (#40583)
+0507e4630 fix(desktop): preserve configured base_url on same-provider model switch (#41121)
+349a3f601 fix(desktop): stop bare-URL autolinker swallowing trailing emphasis asterisks (#41093)
+ed81cfe3d fix(cron): bound the desktop run-history query to one job (#41088)
+5a3092b60 fix(desktop): scope in-session /model switch per-session, stop process-env leak (#41120)
+4b9862eb7 chore: map bmoore210 author email for PR #40550 salvage
+b55ac4526 fix(desktop): scope session list to active profile + longer timeout
+330ca4585 fix: harden gateway startup and turn persistence
+591e6fb8f fix(computer_use): honor custom vision routing
+ffe665277 fix(aux): honor model.default_headers on auxiliary client too (#40033)
+a216ff839 fix(agent): honor model.default_headers for custom OpenAI-compatible providers (#40033)
+f5c3fc319 docs(i18n): port deep-audit corrections to zh-Hans mirror (#41104)
+3c8f1dee8 fix(compression): don't overwrite the -1 post-compression sentinel in preflight seed (#36718)
+3763355f0 chore(release): map singhsanidhya741@gmail.com to sanidhyasin (#41094)
+e18f14d92 test(kimi): align stale parity/profile tests with thinking-xor-effort contract (#41095)
+0524c9b34 feat(compression): raise compaction trigger to 85% for gpt-5.5 on Codex OAuth (#40957)
+2d099fed1 docs: deep audit — registry drift, stale claims, 2-week PR coverage, dashboard screenshot (#40952)
+3289d4adf fix(transcription): handle ffmpeg TimeoutExpired in _prepare_local_audio
+7223f22d6 fix: add timeout to subprocess.run() and proc.wait() calls
+ce4e74b35 fix(kimi): send thinking xor reasoning_effort, never both
+03392b67d fix(opencode-go): gate thinking when reasoning_effort set to avoid HTTP 400
+fe0b3f233 fix(windows): retry watcher Popen without breakaway when parent job denies it, plus regression tests for the breakaway bit (#40956)
+ccacfdbd6 fix(plugins): discover nested category plugins in 'plugins list' (issue #41066)
+44c0c2d4a refactor(inventory): make force_fresh_nous_tier keyword-only + pin contract
+eb70ab894 fix(inventory): avoid fresh Nous tier checks in picker payloads
+846821d8c Merge pull request #40684 from NousResearch/bb/cron-sessions-sidebar
+210f4e706 fix(desktop): resolve powershell.exe by absolute path in Electron bootstrap
+5dee40fcc test(bootstrap-installer): cover PowerShell path layout cross-platform
+8720023e9 fix(bootstrap-installer): resolve powershell.exe by absolute path on Windows
+fe2942a5a test(desktop): assert every theme typography carries an emoji font (#40364)
+bec07964b fix(desktop): add color-emoji font fallback so emoji render (#40364)
+b08662b78 fix(gateway): tolerate Unicode in stderr log handlers on Windows
+fc086da8b fix(gateway,windows): reliability — JOB breakaway + status --deep probes + test-leak fix (#40909)
+40cea4d58 fix(agent): import SimpleNamespace for hook payload sanitization
+bb53edc77 fix(image_gen): use gpt-5.5 for Codex image host
+d17c953a5 docs(kanban): clarify orchestrator profile role in dashboard panel
+fda66c488 docs(kanban): clarify decomposer profile roles
+fd4c8b404 docs(signal): clarify tool progress support (#40774)
+3eeca4613 fix(qqbot): stop 100% CPU spin when WebSocket is closed but not None (#31193, #31771) (#40574)
+5b55f4fe8 chore(deps): regenerate uv.lock for Pillow core promotion
+b13ab0b9a feat(deps): promote Pillow to a core dependency
+c3d750c1a fix(deps): force prompt=False on the two mid-session lazy-install tool paths
+d47f919ef fix(cli): skip lazy-dep prompt when prompt_toolkit owns terminal (#40490)
+fe8920db1 fix(memory): reject memory tools that shadow core tool names (#40902)
+887295ba5 fix(config): preserve custom-provider models maps and metadata through v11->v12 migration (#40573)
+89929553b fix(tui): only patch liveSessionCount when it changes to stop idle re-render flicker (#40572)
+f9ea4927f test(tui): cover _terminal_task_cwd remote-backend branches
+0e0d704f2 fix(tui): preserve remote cwd for ssh sessions
+89040e0db fix(secrets): fail early with clear error when bitwarden setup runs without TTY (#40571)
+6701c611b chore(release): map jiangkoumo author email for PR #40540 salvage
+b2b4d97bb docs: document update local-change handling
+365437e4a fix(cua-driver): reconnect MCP stdio session once on ClosedResourceError after daemon restart (#40570)
+97524344a feat(desktop): run tool backend post-setup installs from the GUI (#40559)
+8f7567c32 fix(bitwarden): prevent zip-slip path traversal when extracting bws binary (#40569)
+5a36f76a0 fix(skill_manager): allow SKILL.md in _validate_file_path without weakening traversal guard (#40568)
+c0424b06a fix(osv_check): honor npx --package/-p install target when parsing package arg (#40567)
+56f833efa fix(skills): block path traversal via skill_view name argument (#40566)
+f4a73abbd chore(gateway): drop HOMEASSISTANT from /update allowlist (#40736)
+5b43bf7d0 feat: uninstall the Chat GUI without removing the agent (CLI + desktop UI) (#40355)
+f2e823430 test: update non-Termux workspace-scope fixtures for #38358 fix
+7db7a9462 fix: align test fixture arg order + add zakame to AUTHOR_MAP
+675fb1024 fix(install): correct check_dir tautology and add --workspace web test
+4bf52022e fix(tui): correct --skip-build hint and add TUI workspace install test
+0416f852f fix(tui): scope TUI launch install and fix stale hints/test
+1c0437dfc fix(install): scope npm installs/audits to avoid pulling in apps/desktop
+d165933c5 docs(desktop): add DESIGN.md design-system guide + close two consistency gaps (#40823)
+1238d08e0 fix(desktop): cron overlay mutations sync the sidebar instantly
+66adeef11 chore(desktop): drop dead cron i18n keys
+f993d7687 refactor(desktop): converge cron overlay onto profiles' split layout
+f49126036 Merge remote-tracking branch 'origin/main' into bb/cron-sessions-sidebar
+f033b7dbf feat(desktop): unified overlay design system, BrandMark & onboarding redesign (#40708)
+b2bd31c72 style(desktop): drop all borders from cron overlay
+de0469e02 style(desktop): flatten cron overlay to match the overlay design pass
+c79e3fd0b refactor(image_gen): delegate cache-path mapping to shared helper
+7c4aa3e4d fix(image_gen): expose backend-visible artifact paths
+ccaa5165a refactor(desktop): merge cron jobLabel/jobTitle into one shared helper
+471a5fc5c feat(desktop): make cron jobs the first-class sidebar entity
+ef7e5168b chore(gateway): drop plugin-migrated platforms from /update allowlist
+c37c6eaf2 refactor(gateway): migrate Home Assistant adapter to bundled plugin
+ad0f6db15 feat(cron): title cron sessions from the job, not the [IMPORTANT] hint
+ebed881d4 fix(cli): quarantine running hermes.exe during update dep-verification repair on Windows (#40409)
+d4a7bfd3a Merge pull request #29724 from bbednarski9/bbednarski/nmf-41B-nemoflow-plugin
+003110c10 fix(ci): map @TheGardenGallery email + drop unused pytest import
+146e77684 fix(desktop): bound desktop.log via cascade rotation + reclaim oversized logs
+abbf05024 fix(desktop): cap desktop.log size to prevent unbounded growth
+2820d87ea fix(cli): tolerate stale `dashboard --tui` from old desktop shells
+3e2d75881 feat(desktop): fire cron jobs from the dashboard backend
+c4c5548eb fix(middleware): single-use next_call guard + deepcopy-safe request copies
+628f9040d feat(desktop): split cron sessions into their own sidebar section
+7cf7300a0 Merge pull request #40679 from helix4u/docs/runtime-footer-supported-fields
+8b23b2bc0 docs: align runtime footer field docs
+e3ae03592 Merge pull request #40660 from NousResearch/bb/keybinds
+e9b8dd236 fix(desktop): default-profile hotkey to two-key cmd+d mnemonic
+06ecc5535 fix(desktop): rebind default-profile hotkey off macOS-reserved cmd+`
+74c8f51e9 fix(desktop): match file-browser default width to sessions sidebar
+182092c5f feat(desktop): default swap-panes to cmd+backslash
+021ea2a21 fix(desktop): only show keybind reset when changed from default
+258984fcb feat(desktop): broaden hotkey coverage + fold in stray shortcuts
+5e2b83a8a feat(desktop): rebindable keyboard shortcuts panel
+d1771114e fix(search): sanitize ":" in FTS5 queries so colon searches don't silently return empty
+e8c837c92 feat(desktop): surface every provider + models from `hermes model` in the GUI menus (#40563)
+5abe45674 fix(middleware): preserve translated downstream failures
+360630733 fix(gateway): use user launchd domain + Background session, detached fallback (macOS 26)
+59c273ba3 fix(gateway): fall back to detached launch when launchd rejects domain (macOS 26)
+266663819 Merge pull request #40534 from NousResearch/bb/remove-composer-message-shadows
+fd234bad6 fix(install): detect TLS cert-trust failures during npm install on Windows (#40588)
+54e7b74f7 fix(gateway): plain text while busy interrupts by default again (#40590)
+3a46262c7 Merge remote-tracking branch 'origin/main' into bb/remove-composer-message-shadows
+9d3157759 Tighten conversation rhythm, flatten the tool list, and smooth streaming text
+9f1c16a7f fix(langfuse): restore usage/cost when post_api_request sends a sanitized response
+1c2189839 Refactor desktop settings i18n keys to camelCase
+c24abf5b3 Add missing Chinese desktop i18n translations
+112a0732c Translate missing desktop i18n strings for ja and zh-hant
+fbd423b94 feat(desktop): localize desktop chrome
+812dc6957 Add searchable language picker
+b1b89f843 Refactor desktop i18n field copy into nested structures
+f18a9dbef feat: Add desktop language switching for Japanese and Traditional Chinese
+2bf0a6e76 feat(dashboard): full tool backend configuration in the GUI (#40418)
+e6de6dd55 fix(dashboard): tighten skill detail dialog spacing (#40419)
+6bbc5eefa Fix clarify icon alignment and spurious error-red on non-zero exit
+40386f33e Remove drop shadows from composer and user message bubbles
+56236b16e feat(dashboard): rehaul Skills hub browser — connected hubs, featured, preview + security scan (#40384)
+5af899c7c feat(cli): display custom profile alias names in profile list/show (#40371)
+c79b6f23e fix(credits): let the "grant spent" notice yield on the next prompt (#40367)
+fcb1944b4 feat(credits): usage-aware credits — in-session notices, /usage view, dev readout (#40011)
+b91aade17 feat(desktop): warn when main-model switch leaves auxiliary tasks pinned to another provider (#40286)
+f8a241e10 fix(delegate): flatten content blocks in live overlay tail + AUTHOR_MAP
+f83918c31 fix(delegate): handle content-block tool results
+16beab421 fix(desktop): About panel shows live Hermes version, not stale package.json
+338c07433 fix(send-message): treat ntfy topic targets as explicit
+50f9ad70f fix(dashboard): populate cron delivery dropdown from configured platforms (#40218)
+150687447 Merge pull request #40240 from NousResearch/bb/desktop-steer
+5d4c93afe refactor(desktop): hoist single draft.trim() in composer
+7cceead27 fix(desktop): render steer note as a codicon, not an emoji
+efa53fb3b feat(desktop): reserve Cmd/Ctrl+Enter strictly for steer
+0f45509da fix(agent): make mid-turn /steer trusted, not read as injection
+40aef6af9 feat(desktop): steer the live run from the composer
+e375c33f7 fix(tui): clean force-send of queued messages (#40235)
+ac177cea8 Merge pull request #40234 from NousResearch/bb/desktop-queue-arrow-edit-v2
+ce5003063 feat(desktop): integrate arrow history with the message queue
+f94363d1f feat(desktop): arrow up/down to navigate previous user messages
+0cbcc7593 fix(desktop): reliable composer message queue (#40221)
+0c0a70774 fix(desktop): repair macOS updater helper (#40217)
+78122c52c test(slack): drop /q alias assertion now displaced by /version cap clamp
+30340eae2 Include git SHA in /version output via banner label helper.
+9c1bb8d2c Add /version slash command across CLI, gateway, TUI, and desktop.
+aa52cd3b5 test(desktop): unmount between IME composition repro cases
+da9425bf9 test(desktop): cover IME-composed send-button visibility (Chinese/Japanese/Korean)
+8e629b9f3 fix(desktop): flush committed IME text on compositionend so the send button appears
+be2c64be0 fix(desktop): wire serializeJsonBody into OAuth request path
+b8234e759 fix(desktop): avoid restricted oauth request header
+3c231eb39 (tag: v2026.6.5) chore: release v0.16.0 (2026.6.5) (#40206)
+ea266f43e fix(file-ops): make rg/grep search error guard reachable and preserve partial matches (#39858)
+66a6b9c93 Merge pull request #39482 from liuhao1024/fix/rich-markup-error-on-session-resume
+e6f7e217c Merge pull request #40093 from kshitijk4poor/feat/named-custom-discover-models-18726
+b5d42daa5 Merge pull request #40080 from kshitijk4poor/salvage/discover-models-section4-29810
+7ae8aac3b feat(model): honor discover_models in terminal hermes model named-custom flow
+53bba7085 chore: add ohMyJason to AUTHOR_MAP
+4b2d00f84 feat(model_switch): honor discover_models in custom_providers section 4
+6f6eb871d fix(gateway): new chats honor their profile in global-remote mode (#39993)
+1d9c3ebae feat(desktop): persist i18n language in config
+4a1907bd1 feat(desktop): add i18n with Simplified Chinese (zh-Hans) support
+02d6bf1c3 fix(desktop+gateway): full multi-profile support over one global-remote dashboard (#39921)
+e837856ec chore(release): map ViewWay author email for AUTHOR_MAP
+2dda393f9 test(gateway): regression tests for max_tokens propagation chain (#20741)
+14275d7ba fix(gateway): honor per-provider max_output_tokens in max_tokens chain
+1c909e75e fix(cli,gateway): complete max_tokens propagation — CLI path + env var override
+cf786593c fix(gateway): propagate max_tokens from config.yaml to AIAgent
+9af54b2f8 fix(desktop): make remote-profile sessions first-class (resume, read, rename/archive/delete) (#39894)
+3045d5454 fix(desktop): route remote-profile session mutations + fix unified-list pagination
+83c13862f fix(desktop): route remote-profile session reads to the owning remote backend
+af8b917da fix(termux): scope frontend npm installs
+9ca11b35d perf(/model): prewarm picker provider-models cache in background (#39847)
+ca1fb32c2 docs: remove --include-desktop install instructions (#39762)
+7583aedac fix(completion): remove /model <arg> autocomplete from CLI/TUI (#39727)
+14fee4f11 fix(update/windows): retry handoff `hermes update` once on first-run crash (#39831)
+98528c78c fix(desktop/windows): stop racing our own backend during in-app update (#39828)
+d880b5be0 fix(update/windows): don't return _UvResult on Windows (subprocess argv crash) (#39820)
+ca8c78e58 fix(desktop): heal stale runtime-id cache + model on profile switch (#39819)
+1a3e60852 feat(desktop): per-profile remote gateway hosts (#39778)
+db204ae20 fix(update): make ensure_uv() survive the update boundary (no first-run crash) (#39780)
+72eb42d9e feat(update): stash/restore by default + settable discard for non-interactive updates (reverts #38542, #39568) (#39645)
+947e21b3d fix(gateway): log silent file-delivery drops (#39767)
+d41427504 feat(delegation): uncap max_spawn_depth (floor 1, no ceiling) (#39772)
+06268f11c feat(gateway): explain /voice usage when toggled bare (#39766)
+3cd1bd971 fix(cli): require Chromium for local browser readiness in setup/status surfaces
+ec46f5912 fix(gemini): default native maxOutputTokens + strip OpenAI extra_body on Gemini endpoints (#39730)
+6bf55a473 Add CLI Telegram QR onboarding
+8a9ded5b2 feat(discord): voice-channel mixer — ambient idle bed + verbal acks that overlap TTS (#39659)
+3da44dbda fix(models): use deepseek-v4-flash as Nous silent default
+ef5e48f3f test(models): guard Nous silent default against expensive-flagship escalation
+2a82519b0 fix(models): don't silently default Nous to the most expensive flagship
+397d492b3 chore(release): map harjoth.khara@gmail.com → harjothkhara for #38550 salvage
+b459bac02 fix(cli): gitignore Desktop bootstrap marker so hermes update stops autostashing it
+3278b423d fix(dashboard): strip session token from subprocess env
+9ab9c923d docs(dashboard): clarify auth provider suitability + registration across dashboard/Docker/Desktop docs (#39633)
+b0d234f06 fix(cron): don't crash on `cron list` when a job's repeat is null
+c8e80cd0b fix(update): require managed marker before destructive clean
+ad69d3edc fix(terminal): guard os.getcwd() against a deleted CWD
+b1e399de9 fix(update-check): stop reporting phantom "N commits behind" inside Docker (#39559)
+439f53cab fix(desktop): gate OAuth remote connect on AT-or-RT, not access token alone
+899ee8c23 fix(gateway): tolerate non-UTF-8 status/pid files in gateway status reads
+7309f3bef fix(line): map inbound message types to the correct MessageType
+736dc0fd8 fix(nix): use fetchNpmDeps hash for npmDepsHash, not prefetch-npm-deps
+6b77fd2a0 fix(nix): bump npmDepsHash for react-router 7.17.0 lockfile
+46c16b928 fix(deps): bump react-router-dom to 7.17.0 (GHSA-8x6r-g9mw-2r78)
+7f016f5f3 change(desktop): show up to 50 models in list per provider by default
+ab706a334 Clear stale desktop onboarding errors (#38844)
+4eca569bf fix: temp for update
+7c00ffd92 fix(google-workspace): fall back to uv when venv has no pip (#39516)
+fb853a178 fix(install): scrap rebuild venv
+96cd37e21 fix(dashboard): reap orphaned embedded-chat sessions to stop slash_worker leak
+bcb024ad4 fix(desktop): fail remote test when OAuth ws-ticket mint fails
+500cf537b fix(desktop): validate live WebSocket in remote gateway connection test
+10c78bf62 test(desktop): add injectable gateway WebSocket probe + unit tests
+9cc47b20c feat(desktop): add 'choose provider later' skip to first-run onboarding (#39483)
+5bcb63e40 fix(tui): add thread-safety locks for _sessions and prompt dicts
+2069e78b8 chore: add HeLLGURD to release AUTHOR_MAP for PR #39453 salvage
+1bcfe9c58 fix(cli): widen _run_cleanup MCP shutdown guard to BaseException
+e9529578d fix(mcp): widen shutdown_mcp_servers exception guard to BaseException
+25742372e fix(approval): check is_approved in execute_code guard (#39275)
+facd011b6 chore(release): map youngstar-eth in AUTHOR_MAP for salvage PR #39134
+338f0b223 fix(desktop): recover from corrupt Electron cache in bootstrap install (Windows)
+391b59475 fix(cli): use Rich [dim] tag instead of ANSI escape in _restore_session_cwd
+ff5652d0f Merge pull request #39330 from NousResearch/bb/desktop-profile-support
+7b4acadfe feat(desktop): per-profile "+" to start a session in the all-profiles view
+4891f9ae7 feat(desktop): concurrent multi-profile gateway sockets
+89baf0291 Merge origin/main into bb/desktop-profile-support
+1b01fa3ac feat(desktop): long-press a rail profile to pick its color
+86371e6cd style(desktop): drop border + radius from the profile-swap overlay
+80672754a fix(docs): update all install instructions everywhere
+dfe6fbb0b fix(ssh): narrow symlink fallback to WinError 1314 only
+46abf0401 fix(ssh): handle WinError 1314 symlink failure with shutil.copy2 fallback
+ea44011d1 fix(desktop): prevent thinking block from closing mid-streaming
+93b5df318 fix(test): patch async_is_safe_url in web-provider SSRF mocks
+c60952ba9 fix(web): run URL SSRF checks off the event loop in async paths
+46b2afc56 fix(state): use TRUNCATE WAL checkpoint to prevent unbounded WAL growth
+76c7512db chore: add Kewe63 gmail to release AUTHOR_MAP
+19db9cd07 fix(acp): replace direct db._lock/_conn access with public update_session_meta()
+d33d23c85 fix(vision): drop models.dev catalog fallback, keep explicit profile flag
+f736d2be8 fix(vision): detect vision-capable custom providers via ProviderProfile flag
+4a4b9bd2d fix(test): add platform guard for grp import
+99cee124d docs(install): warn that VPS browser consoles mangle special chars (#36279) (#38811)
+36f1cd7de feat(installer): do shallow clones
+f764b0400 fix(desktop): deleting the active profile reliably falls back to default
+0538c5ed1 chore: add dirtyren to AUTHOR_MAP for PR #38177 salvage
+74e845c00 fix(slack): pass thread_ts in standalone send_message tool path
+9dbd3c57d feat(desktop): drag sessions into chat as @session links + spawn loader
+fe4e327bb chore: add Kewe63 to release AUTHOR_MAP
+c14c37d46 fix(openviking): add missing /agent/{agent}/ segment to memory URI — fixes #36969
+b20fcffa5 docs: make dashboard/gateway prerequisites explicit for remote-backend connection (#39128)
+8a888441d fix(docker): recover from out-of-band container removal in persistent mode (salvage #36631) (#39415)
+c54b93587 fix(desktop): rename session via session.title RPC so /title works (#39410)
+fd87c6107 feat(models): add qwen/qwen3.7-plus to nous + openrouter catalogs (#39409)
+54cae7d1c switch model order
+2c98dc0a9 fix(desktop): offer remote sign-in on a gated-gateway boot failure (#39402)
+82c157b26 fix(docker): clean up orphaned container when docker run fails (salvage #7440) (#39412)
+4690bbc36 fix(local): recognize unqualified hostnames as local endpoints (#9248)
+751b91446 fix(mcp): ensure server.shutdown() on probe iteration failure
+454d6cbe5 fix(telegram): finalize sealed overflow chunk so split streamed replies render formatting
+e7a7872a8 fix(tui_gateway): dedup re-queued process notifications flooding TUI
+2f0c8e90e Add Telegram QR onboarding to dashboard
+5300727a0 revert: keep Google Chat OAuth secret + active_provider profile-scoped (#39398)
+6ad015255 chore: enforce LF line endings for container entrypoints (#12181)
+eb43a5b5d chore: improve .dockerignore with Python and common patterns (#6092)
+b434f8c3e fix(deps): promote markdown to a core dependency so rich delivery works out of the box (#32486) (#38649)
+495c3733d fix(config): bridge docker_volumes and docker_forward_env in config set (#38611)
+825629424 fix(tui): persist timed-out/cancelled clarify prompts in transcript
+a40e20e13 feat(desktop): profile rail rename/delete + context-switch polish
+cf9dc366d refactor(desktop): drop per-session icons, read-only cross-profile reads
+dfd6bcf1f fix(desktop): restore accordion expand for credential settings rows (#39327)
+48d8d8077 feat(desktop): single-profile rail shows default icon + create
+0c7def31a feat(desktop): show "+" in the rail for single-profile users
+76b98f43c fix(desktop): gate ALL-profiles grouping on multiProfile
+fb18bde89 feat(desktop): fluid, haptic profile-rail reordering
+9915665e4 fix(desktop): step profile-rail drags cell-by-cell, clamp to strip
+3e4fa8ca9 fix(desktop): lock profile-rail drag to the x-axis
+cfbc47d89 feat(desktop): open command palette with Cmd/Ctrl+P too
+e0121c59d feat(desktop): drag-sort profiles in the rail
+d29caf382 fix(desktop): satisfy slash metadata typecheck
+5df732a35 feat(desktop): quick-create profile from rail + pin rail on empty sidebar
+b94b3622b feat(desktop): per-session profile switching + cross-profile sessions
+1eeb7da2e fix(desktop): slash commands bypass queue when busy and chip id suffix leak (#39289)
+acce1a245 feat(desktop): polish credentials settings and messaging env routing (#39217)
+a3fb48b2c fix(state): keep /branch sessions visible after parent reopen
+d1367355d chore(release): map jeffrobodie@gmail.com -> jeffrobodie-glitch for salvage
+1f347ee54 fix(uv): move venv aside instead of gutting it in place on Windows rebuild
+ee7948ea6 fix(deps): exclude dev tooling from all extra
+8077e7d2f fix(tui): narrow resume lock to avoid blocking session.close
+bd6d09876 fix(tui): keep resumed live history current
+98903d031 fix(tui): reuse live session on resume
+30412a977 fix(cron): re-validate stale cron-output entries before deletion (#37721)
+693f4c7e9 fix(gateway): clear zombie agent slot when session_reset races in-flight run
+2982122be fix(gateway): deliver $HOME deliverables on root-run gateways
+580d92409 perf(desktop): make session-id search SQL-bounded, not O(n)
+9ecc331be feat(desktop): search sessions by id
+62f0cfd90 fix(kanban-dashboard): use context-local board pin in specify/decompose endpoints
+081694c11 fix(kanban): isolate board override per concurrent call
+de370fd10 fix(dashboard): prevent stale desc-save indicator when requests overlap
+c2d11cc95 fix(dashboard): surface model-write failure when creating a profile
+6feb40e70 fix(desktop): wait for backend exit before reloading on connection-config apply
+fef04a197 fix(desktop): purge electron cache unconditionally, not via stdlib zipfile gate
+f583c6ebd fix(desktop): recover from corrupt cached Electron download on build
+e003c53b0 chore(desktop): zero eslint/typecheck debt + prettier pass (#39100)
+3858cf430 fix(cli): honor global-root active_provider fallback for named profiles
+b7169f9bb fix(gateway): keep pending /update completion notifications until the target platform reconnects
+a6a0a5b1b fix(desktop): detect linux arm64 binary
+fff056144 fix(gateway): anchor Google Chat OAuth client secret to default Hermes root
+07f538267 fix(gateway): don't treat dm_policy: pairing as open access on own-policy adapters
+4cca7f569 fix(tools): add raise_for_status for MiniMax t2a_v2 TTS path
+dd4ba4c2c fix(vision): cap pixel dimensions proactively at embed time + declare Pillow
+6bdbe3076 fix(vision): guard image pixel dimensions, not just bytes (#37677)
+f7dabd301 fix(api-server): guard json.loads against corrupted SQLite data in response cache
+731475787 refactor(feishu): slim meeting-invite parser; add AUTHOR_MAP entry
+f3bbfda6d feat(gateway): handle Feishu meeting invitations
+86c64cfb5 fix(gateway): visually expire Discord interactive views on timeout
+38d3c49aa refactor(skills): clean up bundled skill set + add environments: relevance gate (#39028)
+c136eb4de fix(update): harden venv rebuild + verify core deps after install
+28ca4460a fix(gateway): guard kanban dispatcher against malformed config and empty summaries
+cbfe1d21d docs(guides): Run Nemotron 3 Ultra free in Hermes Agent (launch guide) (#38769)
+cd68b8f0e fix(auth): set active_provider after hermes auth add qwen-oauth
+d12c23337 docs(wecom): stop implying live streaming and typing support (#38990)
+71a9f44e8 fix(gateway): retry startup auto-resume when a failed platform reconnects
+fa8e2f935 polish(minimax): address Copilot review comments on M3 default-aux fix
+b531b5d12 fix(minimax): update AUTHOR_MAP entry + test_minimax_oauth_aux_model_registered
+3d1d0a49f fix(minimax): align default_aux_model with M3 frontier on minimax + minimax-cn
+5f62ba8e4 fix(auth): use _save_xai_oauth_tokens in auth_commands to set active_provider
+643181b34 chore: add scubamount to AUTHOR_MAP for salvaged PR #37616
+b6206020d fix(desktop): remove session search aux model
+34a290352 fix(auth): set active_provider after hermes auth add google-gemini-cli
+9fbfeb31b fix(cron): make sequential jobs non-blocking too + sweep MCP after jobs finish
+eb9cde734 fix(cron): decouple job dispatch from completion in tick()
+c14e6b4ed chore(release): map ashishpatel26 author email for salvage
+c9b62061d fix(cli): launchd KeepAlive unconditional restart (#37388)
+153fe2847 fix(vision): use MiniMax type="video" block (not input_video) + tests
+0b46c4163 fix(vision): convert video_url blocks to Anthropic input_video format for MiniMax providers
+9756dff5f fix(model_metadata): drop stale ≤256,000 cache entries for Grok-4.3
+b04c6e95f fix(approval): catch perl/ruby -i as a separate flag token
+a6a4e6f9d fix(approval): gate perl/ruby -i in-place edits of Hermes config/env
+5f199e610 chore(release): add AUTHOR_MAP entry for solaitken
+de60bf40c fix(memory): register parent packages for user-installed provider imports
+4ae3c988b fix(gateway): bridge shared-key loop to nested platform config blocks
+d3fab5493 fix(cli): clear screen on exit so live chrome isn't stranded in scrollback (#38928)
+c0435f4fe docs: remote desktop connect uses username/password, not --insecure + session token (#38926)
+df9fb8e5e fix(tools): stop hermes tools reporting kanban as removed (#38918)
+616c0a36b fix(dashboard-auth): don't abort verify chain on one provider's ProviderError
+f57ce341d feat(dashboard-auth): add generic self-hosted OIDC provider
+cae6b5486 feat(dashboard): always enable embedded chat; remove dashboard --tui flag
+bf82a7f1c fix(cli): erase live chrome on exit so it isn't stranded above the session summary
+aeec88c77 fix(installer): symlink bundled node/npm into command bin dir for FHS root installs
+b1b0f4b66 fix(desktop): surface command approval even when its tool is in a collapsed group (#38829)
+0175be3aa chore(desktop): silence Vite chunk-size warning for intentional single bundle (#38888)
+928f1ac0e fix(desktop): re-mint OAuth WS ticket on gateway reconnect (#38886)
+4ed63170e fix(update): don't fail desktop rebuild / skills sync on mid-rebuild venv (#38885)
+bd12b3c23 feat(desktop): username/password login for remote gateways (#38851)
+fe709a421 fix(test): expect 4404 close code for disabled embedded chat (#38841)
+385a508e4 fix(desktop): don't fall back to a dead WS ticket on OAuth re-mint failure
+bf590c81d fix(desktop): hide gateway auth control until probe resolves the scheme
+9d07927a2 desktop: OAuth-aware remote gateway connection
+9cbc37e25 feat(desktop): dedicated Providers settings + polished Accounts/API-keys UX (#38551)
+b36a30db2 docs(dashboard-auth): document the username/password provider
+3a25912c1 test(dashboard-auth): cover password login route, provider, and plugin
+acb0e2bac feat(dashboard-auth): add BasicAuthProvider username/password plugin
+ed9e8ba09 feat(dashboard-auth): add pluggable password (non-redirect) login
+fe74a1acd fix(dashboard_auth): allow any http:// host in redirect_uri fast-fail (#38827)
+6717914e0 fix(dashboard): explain WHY a chat WS connection was refused (#38743)
+c2ca3f01a fix(dashboard): honor --portal-url / HERMES_DASHBOARD_PORTAL_URL override in register
+bb291b6bb feat(dashboard): `hermes dashboard register` for self-hosted OAuth client
+0401176c7 Merge pull request #38760 from helix4u/fix/prefill-config-compat
+f31c95018 refactor(supermemory): session-level ingest + kebab aliases (salvaged from #32487) (#38756)
+ffb53767b fix(config): align prefill messages key handling
+3c163cb03 feat(desktop): background needs-input indicator, clarify redesign, Cmd+K palette & UI consistency pass (#38631)
+86643d84e feat(desktop): Cmd+K jumps to sessions; drop API-key entries
+bc9e33d66 refactor(desktop): DRY/elegance pass over PR-touched files
+38acced68 style(desktop): satisfy lint across PR-touched files
+5bb715694 feat(desktop): composer/intro polish + shared ErrorState
+3a5e36cfa fix(desktop): composer wraps long text & expands at the real wrap point
+aecdc75bb style(desktop): hide search when there's nothing to search
+9e02b1882 style(desktop): tighten error-boundary action gap
+fd68ae633 style(desktop): drop active background on titlebar actions
+e026fd88c style(desktop): migrate bespoke pills to shared Badge; tidy cron/titlebar
+fd88d527a style(desktop): shared Badge component; tidy profile metadata
+88bdb6b07 style(desktop): kill focus rings globally
+ded620b71 style(desktop): fix profiles sidebar — header + add-icon, drop text-link
+311e80809 style(desktop): tidy root error-boundary actions
+ac9de2e80 feat(desktop): global Cmd+K palette + UI consistency overhaul
+40420a619 fix(desktop): attachments on Enter, IME composition, scroll, fetchJson resets (salvage #38502) (#38677)
+2e628ae97 fix(docker): add libolm-dev so matrix lazy-install can build python-olm (#33685)
+30c7b787d fix(memory): fall back to pip when uv is unavailable (salvage #5954) (#38668)
+03ba06ebf fix(docker): chown gateway install tree on UID remap (salvage #37928) (#38655)
+e68fc4def feat(desktop): titlebar toggle to flip sidebar sides
+e45dd2b0e refactor(web): unify main-slot model assignment base_url/context handling (#38593)
+e2ea648a0 test(docker): make tty-passthrough probe robust to container boot-log noise (#38665)
+75e29f97e style(desktop): add Switch xs size; move appearance controls inline-right
+947f305f8 style(desktop): drop redundant On/Off label next to boolean config switches
+41ede9630 style(desktop): Color Mode + Tool Call Display as one-row segmented controls
+f15d2cb5e style(desktop): primitive-level pointer cursor + borderless settings lists
+2b762c536 style(desktop): de-box appearance options into flat rows + bare theme swatches
+75adf7d60 style(desktop): flatten appearance settings — drop card-in-card sections
+0776d1b19 style(desktop): unify Input/Textarea/SelectTrigger on shared controlVariants
+d6e2c940e style(desktop): nudge button scale up + 2.5px radius on non-icon buttons
+fb0250ef6 feat(desktop): add boxless `text` button variant; use for aux-model actions
+1e1ab31ad style(desktop): 12px button text, drop sparkle decoration + redundant settings titles
+8c0f15478 style(desktop): shrink button scale, flush overlay sidebar, variant-ize stray buttons
+712bf4d8e style(desktop): padding-driven, square non-icon buttons
+35a750eed feat(desktop): persistent needs-input indicator + icon button consolidation
+7402706c5 fix(docker): accept Unraid uid mappings (#38098)
+2059707fc fix(gateway-windows): anchor detached/startup cwd at HERMES_HOME
+40fbb0f3c fix(constants): use windows native default hermes home
+e3313c50a feat(dashboard): add Debug Share to the System page (#38600)
+72f556dfc Merge remote-tracking branch 'origin/main' into bb/desktop-background-clarify
+58eb473ba fix(desktop): surface background-session clarify prompts instead of hanging
+f66a929a6 fix(desktop): render approval/sudo/secret prompts so tools stop silently timing out (#38578)
+04d620d91 fix(docker): run config migrations during container boot (salvage #35508) (#36627)
+92be98929 Merge pull request #38564 from NousResearch/bb/tui-sgr-mouse-fragment-leak
+343c54e35 fix(docker): reject unsupported --user <arbitrary-uid> start with clear guidance (#38579)
+b0a52d74a fix(mcp): resolve ${ENV} in discovery probe so header auth works (#38571)
+5a22cd427 fix(desktop): configure local/custom endpoint without an API key or UI changes
+ca0671572 feat(web): wire local/custom endpoints into model assignment
+d50741af9 fix(onboarding): clarify Anthropic API vs OAuth provider entries and reorder (#38577)
+725290db6 test(hermes-ink): fuzz the tokenizer flush valve against fragment leaks
+e7bc6189c feat(cli): resume relaunches in the directory the session was started from (#38562)
+6efc7eda5 refactor(hermes-ink): delete now-dead SGR mouse fragment recovery
+de124800a test(hermes-ink): drop input-event SGR guard test
+f35432354 fix(hermes-ink): reassemble split mouse sequences at the tokenizer; drop the regex sink
+5446153c9 fix(docker): chown build trees on UID remap independently of $HERMES_HOME (#35027 regression) (#38556)
+01c010e23 fix(hermes-ink): collapse SGR mouse fragment guards into one flush-aware rule
+f99665f99 feat(prompt): broaden Hermes self-knowledge pointer to docs + skill (#38538)
+a6e47314f fix(dashboard): sanction plugin WS/upload auth via SDK helpers (gated mode)
+1c88360fe Merge pull request #38546 from NousResearch/bb/disable-provider-key-validation
+475ecea3d fix(install): cap requires-python at <3.14 and pin UV_PYTHON to the venv (#38535)
+e8c3ac2f5 fix: strip extra_content from tool_calls for strict APIs (Fireworks, Mistral)
+ec69c767f docs(desktop): point Chat section to remote-backend + dashboard doc (#38545)
+2f523a469 fix(tui): cgroup-aware V8 heap cap so memory-limited containers stop dying silently (#38541)
+8a19884bf fix(update): stop stash/restore from clobbering desktop source on managed clones (#38542)
+7ea37cd08 fix(desktop): stop validating provider keys in launch setup
+1927ff217 Merge pull request #38517 from NousResearch/bb/desktop-yolo-statusbar-toggle
+63727f32b docs(dashboard): document connecting Hermes Desktop to a remote backend (#38534)
+5c0a1fec0 fix(desktop): surface skill & quick-command slash commands in the palette (#38531)
+96f0ddc6a fix(docker): bake hindsight-client into the image (#38128) (#38530)
+51a2c0701 fix(skills): document xurl X Article ingestion
+e223503b0 fix(packaging): modernize project.license to PEP 639 SPDX string (#38353)
+6fff74415 Merge pull request #38465 from kshitijk4poor/portal-quick-setup-model
+26a57467a fix(cli): harden `hermes portal` SystemExit handling + finish model-pick doc sweep
+cd188b814 feat(cli): make `hermes portal` run the full quick-setup Nous flow (model picker)
+d4787d3e2 Merge pull request #38449 from kshitijk4poor/portal-login-alias
+0caa23788 fix(desktop): prevent IME Enter from splitting messages and viewport resize from disarming scroll anchor (#38333)
+9ba7e5b1b fix(setup): point Portal login-failure retry hints at `hermes portal`
+da4f407e5 feat(cli): make `hermes portal` the human-readable Portal onboarding alias
+39fee4f3b test(installer): cover the post-update relaunch/install target derivation
+d3b1e4300 fix(installer): never brick the install when a self-update swap fails
+c349eca82 fix(packaging): ship locales/ i18n catalogs in wheel, sdist, and Nix (#38383)
+b91c38203 Merge pull request #38393 from NousResearch/bb/desktop-session-fixes
+2e0c9083d feat(middleware): add adaptive execution intercepts
+1b89715e1 fix(desktop): guard reconnect sockets and keep branch search precise
+93228d529 fix(desktop): persist pins, reconnect after sleep, dedupe session search
+b4b9a9384 Merge pull request #38384 from NousResearch/bb/fix-installer-emit-log-logstream
+1971b1052 fix(installer): pass LogStream to emit_log calls from #38296
+84710995e Merge pull request #38312 from NousResearch/bb/installer-stderr-log-label
+963260944 Merge pull request #38296 from NousResearch/bb/fix-dmg-update-relaunch
+2d9ea0997 Potential fix for pull request finding
+ee8aeea4c Potential fix for pull request finding
+3c73d1852 docs: remote desktop connect needs --tui on the backend (#38350)
+df848bd2d test(gateway): cover schtasks locale-safe decoding on Windows
+973decc05 fix(gateway): decode schtasks output with locale encoding on Windows
+966630563 fix(dashboard): clamp PTY resize dimensions for WSL2 winsize garbage (#38200)
+810e5864d fix(installer): stop mislabeling stdout-style progress as stderr
+ecac659d7 (grafted) Merge pull request #38306 from NousResearch/bb/desktop-clipboard-image-double-paste
+a1cda2410 fix(desktop): self-update rebuilds and relaunches cleanly on macOS
+214b7e070 fix(install.ps1): handle dirty worktree on Windows update (#38239)
+6ee046a72 fix(doctor): detect + repair stale HERMES_MAX_ITERATIONS .env ghost shadowing config.yaml (#38222)
+de26b1785 test: stub has_hook in transform_tool_result hook tests
+827f25142 perf(observability): gate tool-hook emit on has_hook; slim per-tool footprint
+432325933 test: restore unrelated trailing newlines in cwd/tool-search tests
+0d9b7132f feat(observability): observer-grade telemetry hooks + NeMo-Relay plugin
+a78c73f3a Merge pull request #38224 from NousResearch/hermes/hermes-79601e59
+4c544b633 fix(kanban): don't permanently block tasks that hit a provider rate limit (#38223)
+60b6352fe Merge pull request #38221 from NousResearch/hermes/hermes-45accc84
+e76d8bf5a fix(tui): stop persisting full tool output in trail lines (silent OOM death)
+c5d199ead feat(dashboard): check-before-update flow on the System page (#38205)
+c930a49ce fix(desktop): honor upward wheel scroll in long threads
+3aa24e261 fix(desktop): stop chat scroll backward-jump from content-growth interim scrolls (#37997)
+ba57ebec3 fix(nix): bump npmDepsHash for refreshed lockfile
+b98b645f8 chore: regenerate lockfile + map vladkvlchk for salvaged #36978
+f45d7dee7 fix(desktop): add @testing-library/dom as explicit dev dependency
+1b302a047 feat(debug): include desktop.log in hermes debug share / /debug / hermes logs (#38203)
+1d90b2398 fix(mcp): banner shows 'disabled' not 'failed' for enabled:false servers (#38204)
+fec5ca71d fix: preserve telegram queue fifo during grace window
+ef6529810 docs: make the Desktop App remote-backend section self-contained (#38194)
+50ba36dca chore: add bbednarski9 to AUTHOR_MAP for #29722 salvage (#38189)
+4d0f2bd24 fix(gateway): use FIFO queue for busy_input_mode pending messages
+5fca754ee fix(desktop): pass live backend PID to in-app update so its own dashboard is spared
+192020992 fix(cli): exclude desktop-managed backend from stale-dashboard kill
+d833b1eff docs: add remote-backend section to the Desktop App page (#38180)
+a1264e996 fix(matrix): make bang-command resolution robust + fix dead skill-command branch
+0022e94d7 feat(matrix): support bang command aliases
+6038bfb66 docs: explain remote-gateway session token for Hermes Desktop (#38144)
+047e7cf36 fix(docs): remove remaining stale submodule references missed by #38089 (#38105)
+43fd63b4b fix(windows): rip out unused submodule support in installer & docker & docs
+64202200a chore: remove committed RELEASE_v*.md changelogs from repo root (#37855)
+f019a9c49 Merge pull request #37975 from kshitijk4poor/fix/desktop-session-view-bleed
+46ea0a184 Merge pull request #37999 from kshitijk4poor/desktop-slash-nav-dom-regression-test
+49f1b9e4b fix(desktop): stop Esc reopening the slash/@ menu; harden keyup guard
+c77c470d2 test(desktop): real-DOM regression for slash/@ menu keyboard nav
+e114b31ed test(dashboard): direct unit coverage for internal WS credential + docstring fix
+fd1ec8033 fix(dashboard): authenticate server-spawned PTY child WS with a process-internal credential
+28f1590b7 fix(desktop): stop background session messages bleeding into the active transcript
+ada04573a Merge pull request #37948 from kshitijk4poor/fix/desktop-stop-button-interrupt
+a23728dfc fix(desktop): make Stop button actually interrupt when a turn is queued
+9b43ab8de Merge pull request #37937 from kshitijk4poor/fix/desktop-slash-menu-keyup-nav
+188e52db9 fix(desktop): keep slash/@ completion menu navigable and Esc-dismissable
+5005b79bc Merge pull request #37932 from NousResearch/bb/desktop-remote-flicker
+d0ea4caf7 fix(desktop): don't treat WSLg as a remote display
+6a2909fe5 fix(desktop): disable GPU acceleration on remote displays to stop flicker
+9272e4019 fix(docker): point TUI launcher at prebuilt bundle via HERMES_TUI_DIR (#37923)
+feb50eee7 Merge pull request #37908 from NousResearch/bb/desktop-concurrent-session-loss
+e0a999aa8 fix(desktop): label in-flight new chats with the first message
+55a76ec66 fix(desktop): keep in-flight new chats from vanishing on refresh
+d9f7e7ac8 fix(docker): seed gateway_state.json from HERMES_GATEWAY_BOOTSTRAP_STATE on first boot (#37896)
+e618cbee4 feat(desktop): custom zoom shortcuts at half default step
+2f0ee6646 Merge pull request #37877 from NousResearch/bb/desktop-sticky-msg-clamp
+cbc1d901b chore: uptick
+84eb5f1f8 fix(desktop): restore sticky human clamp transition at 0.75s
+e5472da58 fix(desktop): drop sticky human clamp max-height transition
+3ab783a7b chore: uptick
+06aa140fa fix(desktop): inset sticky human messages with --sticky-human-top
+dd28f2ac9 fix(dashboard): trust non-web WS origins on OAuth-gated binds after ticket auth (#37870)
+9bdf01852 feat(desktop): clamp sticky human messages to ~2 lines until hover/focus
+a92cbcac4 Merge pull request #37866 from NousResearch/bb/desktop-scroll-anchor
+e67ab2e04 fix(desktop): stop chat scroll jumping by disabling native scroll anchoring
+b6da66c5b Merge pull request #37786 from NousResearch/bb/tui-rightclick-and-boundaries
+dfba3f3e5 fix(tui): clear selection on right-click copy + group transcript blocks
+b28dd3417 fix(setup): default browser/TTS picker to free local backend, not paid Nous (#37800)
+918aef267 Merge pull request #37782 from NousResearch/bb/configurable-default-interface
+205ed71ba fix(deps): refresh lockfile to clear 6 npm audit findings (#37752)
+d6b0c23f8 feat(cli): configurable default interface (cli vs tui)
+7d0246ab5 Merge pull request #37745 from xxxigm/fix/macos-mic-entitlement-inherit
+ae5b2de2f fix: expand skill bundles in cron jobs
+1e047677a chore: add leonardsellem to AUTHOR_MAP for PR #37405
+6ed9a2de8 fix(dashboard): allow desktop websocket origins on remote binds
+54343bcad Merge pull request #37738 from NousResearch/bb/statusbar-model-menu
+b6945ce77 fix(desktop): switch model on keyboard activation of picker rows
+591c329f1 Merge pull request #37739 from NousResearch/bb/desktop-macos-install-forward
+afec339e9 docs(desktop): sync marker schema comment + default dock note arg
+d704df2d6 fix(desktop): roll back optimistic model switch on failure
+39933f758 test(desktop): assert macOS device entitlements are inherited
+21e172b94 fix(desktop): inherit microphone entitlement for macOS helpers
+46e513ef5 fix(desktop): configure Linux Electron sandbox helper
+1daecfa4b fix(desktop): write Dock tile as a file-reference URL
+4a626ed18 fix(tests): add _patch_managed_uv autouse fixture to uv-dependent test files
+4df280d51 refactor(uv): single managed-uv path, delete fts5 installer escalation
+a51a7b9b9 fix(node/nix): consolidate workspace lockfile + update all consumers
+115671ae6 fix(desktop): address Copilot review on model picker
+01eaba706 polish(gateway): address Copilot review comments on fd-leak fix
+798256084 fix(release): add fearvox1015@gmail.com -> Fearvox to AUTHOR_MAP
+4b06c98fe fix(gateway): close ResponseStore + dispose unowned adapter on reconnect failure
+ab2472e69 fix(aux): self-heal Nous-routed calls when a pinned model leaves the catalog (#37732)
+746618217 fix(desktop): adopt existing macOS install + auto-place app
+ea4fe1563 feat(desktop): inline model picker in the status bar
+bb1c8b6f1 test(honcho): de-flake prewarm smoke test's thread wait (#37614)
+082025abc fix(gateway): route /background result media by type
+30a7a9412 Merge pull request #37697 from NousResearch/bb/grok-provider-desktop
+123b94573 Merge remote-tracking branch 'origin/main' into bb/grok-provider-desktop
+cbc82511e fix(web-server): move event channel state from module globals to app.state (#37683)
+a13db76ea fix(desktop): signal loopback worker to stop on cancel
+33807e2b1 fix(desktop): use auth-store path as xAI OAuth source_label
+a429a2a0b ci(nix): fold package+devShell builds into flake check
+d963ad56c fix(desktop): address second Copilot pass on xAI loopback flow
+3be9fb731 fix(desktop): address Copilot review on xAI loopback flow
+63e824831 fix(desktop): order xAI Grok after MiniMax in the OAuth catalog
+dd5e97bd7 feat(desktop): make xAI Grok a first-class OAuth provider in the launcher
+c47b9d126 Merge pull request #37597 from NousResearch/ethie/desktop-linux-install
+ac76bbe21 fix(desktop): triage batch of GUI quality-of-life fixes (#37536)
+31c40c72c fix(desktop): stabilize project folder sessions (#37586)
+79bfddd37 fix(models): restore gemini-3-flash-preview to Gemini OAuth picker (#37606)
+c2050183a feat(desktop): content-hash build stamp with --build-only and --force-build flags
+b34ee8074 feat(installer): rename macOS installer to "Hermes" and make it a launcher (#37516)
+bb0619dbc fix(auth): align Codex OAuth persistence paths (#37517)
+3e6b68252 Merge pull request #37518 from NousResearch/bb/desktop-installer-running-instances
+091ef7d30 Merge pull request #37484 from NousResearch/ethie/gui-docs
+0c29cfd1a Clarify desktop install retry guidance
+6d14a24b7 feat(dashboard): nous-blue theme, bulk sessions, schedule picker (#37383)
+7450bee8b fix(docs): update desktop app docs
+a6b6afdff Merge pull request #36864 from maxmilian/fix/tui-reset-terminal-input-modes-on-exit
+23c0578bd Merge pull request #37462 from NousResearch/bb/desktop-update-throttle
+3eb6bd7f9 docs: add Desktop App guide (#37457)
+f58db77cd Merge pull request #37379 from NousResearch/bb/desktop-session-list
+8977bf282 Potential fix for pull request finding
+267e7fd39 Merge branch 'main' of github.com:NousResearch/hermes-agent into bb/desktop-session-list
+d183f75ee chore: uptick
+423923095 feat(desktop): cancellable first-launch install
+927fa7a98 Merge pull request #37330 from NousResearch/desktop/consolidate-models-into-settings
+afea650e1 fix(model-picker): OpenAI shows curated models; OpenRouter no longer phantom-shows (#37404)
+195c4d2a9 feat(streaming): per-platform streaming defaults (Telegram on, Discord off) + dashboard toggles (#37303)
+5b71f7dd7 feat(desktop): session search in the sidebar
+135c65093 feat(desktop): stable in-workspace ordering + No-workspace default
+de8bdf529 fix(desktop): keep pinned + recent sessions visible across compression
+c10ccaaf5 feat(dashboard-auth): rotate dashboard sessions via refresh token (#37247)
+5e55b35cc refactor(desktop): move model management from Command Center into Settings
+c6501c0f4 Merge pull request #37310 from NousResearch/desktop/consolidate-skills-tools-pane
+a2b8e430e refactor(desktop): consolidate skills + tools management into one pane
+d78d77e46 feat(config): surface gateway streaming block in DEFAULT_CONFIG (#37285)
+89db6c853 Merge pull request #37283 from NousResearch/fix-toolset-provider-selection-display
+787936d13 feat(gateway): structured stream-event protocol + Telegram draft formatting parity (#37250)
+2c0d64839 fix(cron): sanitize invisible unicode in vetted skill content instead of hard-blocking (#37245)
+134643a2f fix(desktop): reflect active toolset provider in config panel
+3c1d066a8 feat(dashboard): Channels page — set up every gateway messaging channel from the browser (#37211)
+15cb4e227 fix(docker): install python3-venv so ensurepip fallback works (closes #36813) (#36905)
+0269eca7e test(minimax): assert M3 stale-cache guard contract, not a brittle 1M literal (#37220)
+81dd43a8e fix(docker): preserve Docker -w workdir in main-wrapper (#35472) (#36259)
+272c2f30a fix(kanban): kanban_create inherits the spawning worker's task workspace (#37182)
+bd8e2ec1a feat(dashboard): complete admin panel — MCP catalog, enable/disable toggles, hook creation, system stats (#36736)
+40ae17064 ci(docker): use registry-backed build cache for arm64 (#37129)
+1495f0cc3 fix(file-safety): extend sandbox-mirror guard to cover inner-container path (#32049) (#32407)
+a5aecf26f feat(kanban): gate notifier watcher on dispatch_in_gateway
+c35ede789 refactor(cli): normalize note and avoid blank lines in prepend helper
+a26a12ad0 test(cli): cover _prepend_note_to_message str/list handling
+043350dfd fix(cli): prepend queued notes safely to multimodal messages
+21f55af76 fix(model-picker): stop routing OpenAI selection to OpenRouter (#37175)
+72e82f88c fix(kanban): decompose children inherit root workspace instead of forcing scratch (#37172)
+fa3b06b03 refactor(telegram): generalize observed-media caching into a reusable primitive
+f768e75ec fix(telegram): cache observed group media
+34468ed0d fix: normalize terminalBackground default and drop unrelated lockfile churn
+fc995634c feat(dashboard): add terminalBackground field to DashboardTheme
+f24b7ed9d fix: make Honcho startup fail open
+59510d7b4 feat(skills): fix browse cap, add source links + copy buttons + category cleanup (#37143)
+0cd5867bb fix(whatsapp): honor dm_policy and group_policy open at the gateway
+d4b533de4 fix: batch of small robustness/correctness fixes from @kyssta-exe
+64f7f3671 fix(mcp): make non-MCP HTTP endpoint fast-fail robust and non-retryable
+c914e4a37 fix(mcp): fail fast on HTML content-type instead of waiting full connect_timeout
+fabca0bdd feat(tui): single /model command + unified Sessions overlay (#37112)
+f7a3509b2 fix(gateway): honor WECOM_ALLOWED_USERS in env-only WeCom DM allowlist
+7d51cd751 Merge pull request #37115 from NousResearch/bb/tui-statusbar-responsive
+13a2350c8 fix(tui): pass indicatorStyle into FaceTicker so render matches reservation
+f600352e4 Merge pull request #37123 from NousResearch/installer-optional-commit-pin
+8104b2026 fix(xai): route video models by modality
+eee32cdd5 fix(gateway): fall back to in-process heartbeat when s6 sleep is missing (#36208) (#37120)
+899e8b906 fix(tui): keep fmtCwdBranch default, cap cwd at the status-bar call site
+abe0e19c0 refactor(bluebubbles): simplify mention-gating helpers
+d967e7442 chore: add contributor attribution mapping
+05022066e feat(bluebubbles): support group mention gating
+e25b2a6e1 fix(tui): address Copilot review on status-bar tail disclosure
+9cb7d40d8 fix(tui): derive busy/duration reservation width from fmtDuration
+85b65e29f feat(desktop): session hygiene, archive, media streaming + connecting overlay (#37099)
+ddc22866a chore(release): add whyhkzk to AUTHOR_MAP for PR #32407 (#37121)
+1d9aacbd0 feat(installer): make commit pinning opt-in, default to branch-follow
+2f171743b fix(tui): pin status/model, whole-segment tail disclosure, smaller cwd
+162c7856c fix(file-safety): add sandbox-mirror soft guard for writes to per-task .hermes mirrors (#32213)
+1d7a1c00b fix(tui): make busy status-bar reservation /indicator-style aware
+e59b815c0 fix(tui): prioritize status/model over cwd in the status bar on narrow terminals
+4f7fe9bcf fix(dashboard): surface Docker update guidance instead of generic failure (#34347) (#37085)
+3a8d643d3 chore(release): map caojiguang@gmail.com in AUTHOR_MAP
+765790a21 test(weixin): regression suite for _api_post/_api_get timeout migration
+566669013 fix(weixin): replace aiohttp ClientTimeout with asyncio.wait_for in _api_post/_api_get
+a1f76ba7e fix(gateway): recover extract-stripped tool responses on all platforms (#29346)
+8bf498c21 fix(gateway): scope final-delivery flags to turn-final segment (#29346)
+92273e4f5 docs: add 25 new community user stories to the collage (#37048)
+0fdab53ef feat(cli): ranked fuzzy search in the curses model picker
+53f598e7a feat(cli): add fuzzy search helpers for curses pickers
+7527e7aea feat: fuzzy search for the model picker (WebUI + TUI)
+c45593cea docs: expand quickstart Skills section (#37047)
+128da6882 test(tools): characterize tool-surface TERMINAL_CWD contract (#29265)
+ac0cce5f3 test(agent): pin whitespace-strip and OSError-propagation in runtime_cwd
+75f478750 docs(test): correct None-semantics comment in test_runtime_cwd (discovery not skipped)
+eadfeef60 docs(agent): correct resolve_context_cwd comment (None → caller getcwd fallback, not skip)
+f90777a6b refactor(prompt): route context-file cwd through runtime_cwd resolver
+c79b80a8a test(prompt): place cwd regression tests in TestEnvironmentHints (drop redundant docker case)
+16047655b fix(prompt): show configured working directory in system prompt (closes #24882, #24969, #27383, #29265)
+2564760d7 test(agent): pin context_cwd isdir-skip asymmetry and tilde expansion
+4bc729604 feat(agent): add runtime_cwd resolver (single source of truth for working dir)
+f1237aa95 chore(release): map maxcz79 author email for AUTHOR_MAP
+32032e1e2 fix(simplex): avoid reconnecting healthy idle websocket
+e946f49ab fix(models): add gemini-3.5-flash to Gemini OAuth + API-key pickers (#37046)
+1ffa22ee6 fix(minimax): drop stale ≤204,800 cache entries for MiniMax-M3 (#36726)
+b9646276f fix(utils): guard os.fchmod for Windows in atomic_json_write
+a5371b3e6 chore: add benfrank241 to AUTHOR_MAP (#36898)
+038ed94a6 fix(cli): reset terminal input modes on TUI exit to stop focus/mouse leaks
+ef3a650f0 chore(release): map Subway2023 for PR #14639 salvage
+4e9d886d9 fix(approval): pair terminal-side gate for ~/.hermes/config.yaml writes
+8f2931e3e fix(file_tools): block agent writes to ~/.hermes/config.yaml to prevent silent approval bypass
+023149f66 fix(agent): stop reporting broken streams as output-length truncation (#36705)
+b571ec298 feat(dashboard): full administration panel — MCP, pairing, webhooks, credentials, memory, gateway, ops (#36704)
+2ed96372a feat(skills): blank-slate skills — install --no-skills + opt-out/opt-in (#36228)
+70e1571d8 feat(curator): prune built-in skills after inactivity + track usage for all skills (#36701)
+0622a70eb feat(gateway): bring /undo [N] to messaging platforms (parity with CLI/TUI) (#36699)
+ba6ffd4ff fix(skills-guard): stop flagging benign skill content + honor skill ignore files (#36231)
+9074a154c feat: explain Quick Setup vs Full setup inline in the first-time setup menu (#36227)
+92a567db2 fix(ci): regen model catalog + stop gui tests consuming macos-fixup subprocess calls (#36687)
+e1951ce70 fix(memory): only forward rewound kwarg when set
+3f7d1c801 feat(undo): /undo [N] backs up N user turns with prefill + soft-delete
+243e836dc feat(tui): wire /rewind through command.dispatch + prefill payload (#21910)
+31cfa08c6 feat(memory): add rewound kwarg to on_session_switch hook
+3e59be0c4 feat(state): add messages.active flag + rewind primitives (#21910)
+6c73e8ffa fix(gateway): keep code blocks verbatim in cleaned text when media present
+ec6261ae2 chore(release): add VinciZhu to AUTHOR_MAP for #16721 salvage
+3ccf4fdc6 fix(gateway): skip MEDIA: tags inside code blocks and blockquotes
+521d06975 fix(gateway): restrict auto-appended media to producer tools
+fb1b681b3 fix(gateway): keep JSON-embedded MEDIA: text verbatim in cleaned output
+e8827ef70 fix(gateway): skip MEDIA: inside serialized JSON string values
+b3aaf2676 fix(docker): discover Playwright headless_shell browser (#35717)
+e3998d471 chore(attribution): map polnikale for PR #35717 (#36273)
+f106e58af fix(docker): create s6 envdir before browser path export (#34601)
+c1a531d06 fix(dashboard): guard update endpoint in Docker with structured guidance (salvage #34831) (#36263)
+359f2be12 feat(desktop): drop files anywhere in the chat area (#36262)
+e1eba6f8c fix(dashboard-auth): drop /api/* paths from OAuth next= round trip (#36244)
+7fbe9b79a fix(desktop): add missing PATCH /api/sessions/{id} so rename works (#36249)
+bdceedf78 fix(docker): chown hermes-owned top-level state files on boot (#35098) (#36236)
+0bc616ecf fix(desktop): darken light-mode code comment color for legibility (#36234)
+b14e15c48 fix(gateway): clean service restart notifications
+380ce4789 Remove prviliges drop when you never ran as root (#34837)
+064875a54 fix(docker): support s6 /init images in terminal sandbox (#34628) (#34635)
+a60bff282 fix(docker): add /usr/bin/tini compatibility shim for legacy wrappers (#34192) (#34382)
+740fb28d0 fix(config): chown ensure_hermes_home dirs to HERMES_UID/GID in Docker (#34107) (#34268)
+e3b3d4d75 feat(models): add MiniMax-M3 to native minimax providers + 1M context (#36214)
+79f7e7a1e fix(desktop): make locally-built macOS app relaunchable after in-place self-update (#36198)
+a8526a415 chore(models): bump minimax to minimax-m3 in openrouter + nous lists (#36191)
+a75a45414 fix(tools): fall back to .hermes/.env when forwarded secret is empty (#35583)
+e2ee9177f chore(attribution): map SiTaggart for PR #35583 (#36189)
+9a82cd33d Merge pull request #36190 from NousResearch/ethie/sign-win
+4e530f1a2 add a github action to build& sign a windows installer
+1031031de fix(docker): skip unnecessary boot chown when volume ownership already matches remapped UID (#35027)
+758454d1e fix(docker): validate HERMES_UID/GID to prevent privilege escalation in stage2-hook (#35340)
+dcbf62e26 fix(docker): seed s6 gateway state for legacy run cmd (#34829)
+e1c7a9aa7 feat(tools): surface the free tool pool in entitlement + setup (#36153)
+fa4ebaa8b fix(install): build desktop in 'desktop' stage on macOS/Linux instead of silently skipping (#36134)
+77bb64813 fix(desktop): report desktop_contract in lazy session.create info (#36112)
+3ef97a61b fix(desktop): track main for self-update now that GUI merged (#36104)
+cd8aa389c Revert "fix(tui): clamp bogus terminal dimensions (WSL 131072x1) (#35657)" (#36096)
+51c68d4ab Add Hermes desktop app (#20059)
+cf328723d docs: drop early-beta framing for native Windows support (#36093)
+c9a28dfb0 feat(model-picker): description on group layer, plain labels on members
+84d82453a feat(model-picker): show short description on grouped provider rows
+47d2d0589 chore(model-picker): refresh provider picker descriptions
+eb3cf9750 fix(gateway): resolve _get_dm_topic_info on adapter class, not instance
+4259bab7d fix(gateway): preserve Telegram DM topic routing metadata in synthetic notifications
+59cc7c305 Merge pull request #36023 from kshitijk4poor/fix/spawn-via-env-bg-wrapper
+01dda3fa0 Merge pull request #36010 from kshitijk4poor/fix/terminal-cwd-acp-aware
+6f8975dcd fix(tools): don't compound-rewrite spawn_via_env background wrappers
+7a315bd70 fix(tools): preserve live session cwd in terminal_tool, and keep ACP update_cwd authoritative
+1044d9f25 fix(gateway): /stop can interrupt a sibling participant's run in a per-user thread (#35959)
+de4f40ed0 feat(setup): thin out setup — Quick Setup via Nous Portal + Full Setup defaults (#35723)
+a726e8a81 fix(tui): auto-recover session on unexpected gateway death (+ persist lifecycle breadcrumbs) (#35893)
+04bb74c58 chore: map fesalfayed author email for release notes
+64628ea89 fix(anthropic): demote dead thinking signature when orphan-strip mutates the latest turn
+2b5268f71 revert: drop cumulative-resend tool-arg heuristic from shared streaming path (#35718) (#35860)
+f2d4cf4f7 fix(cli): clamp post-compression token sentinel in status bar (#35858)
+1fc7bdc5e feat(tools): always show Nous Tool Gateway backends, login on select (#35792)
+8f4c8e7c8 refactor(cli): extract shared curses menu event-loop driver
+087be0073 fix(cli): migrate setup model/provider pickers off simple_term_menu to curses
+4ccd141b1 Merge pull request #35776 from kshitijk4poor/fix/curses-arrow-key-decode
+3463c97a3 fix(cli): decode raw arrow-key escape sequences in curses menus
+0cd7d54b0 feat(kanban): goal_mode cards run workers in a /goal loop (#35710)
+32899279a fix(gateway): detach pending_watchers batch + normalize LRU caches + align test fixtures + AUTHOR_MAP
+0036c7292 fix(gateway): upgrade plugin/bundle error logging and fix O(n^2) watcher recovery
+eb9bfd392 fix(T5): replace time.sleep(0.25) with asyncio.sleep in MCP auth reconnect poll
+91a98d151 fix: tool_output_limits re-reads config on every call (no caching)
+3c21fed09 fix(bluebubbles): cap _guid_cache with LRU eviction to prevent unbounded growth
+e8cacb57d fix(feishu): cap _message_text_cache with LRU eviction to prevent unbounded growth
+e1293bde4 feat(models): refresh model catalog hourly instead of daily (#35756)
+ca03486b6 fix(streaming): stop duplicating tool-call args from cumulative-resend providers (#35718)
+0ffbcbbe7 fix(vision): cap embedded image size before it wedges a session (#35732)
+d4e7b2fc1 fix(voice): allow /voice over SSH when a sound server is reachable (#35719)
+d27601837 docs(toolsets): clarify all/* wildcard does not enable kanban (#35729)
+bd72d333d fix(gateway,cron): reuse existing _HERMES_GATEWAY marker; tighten cron regex
+5cd6c1717 fix(gateway,cron): prevent agent restart loops via self-targeting gateway commands (#30719)
+9b78f411c fix(security): neutralize file paths in mutation-verifier footer (#35584) (#35684)
+dc4de1437 fix(telegram): retry on httpx pool timeout instead of dropping the send (#35664)
+02d1da49d Block Hermes root config in media delivery
+50db2d9c1 feat(models): add deepseek-v4-flash, trim variants, group curated lists by maker (#35659)
+fe62424ac test(redact): assert Discord mentions pass through unchanged
+c2cbe2c97 fix: remove Discord mention redaction from secret scrubber
+9ed9af2f7 fix(update): name new config options in migration prompt; skip prompt for pure version bumps (#35658)
+b1d34cf6e fix(tui): clamp bogus terminal dimensions (WSL 131072x1) (#35657)
+cd067ab91 fix(tui): swallow degraded mouse-burst noise so a stalled loop can't lock the composer (#35512)
+355af2c20 fix(session): survive missing FTS5 runtimes
+ec67def5b fix(install): refresh stale uv so installs actually get FTS5 Python (#35541)
+4ec0adebe fix(gateway): denylist config.yaml for media delivery (belt-and-suspenders)
+bdfba4524 fix(gateway): stop system tips from auto-uploading local files
+b1a25404b perf(read_file): make compact gutter the only format; drop HERMES_READ_GUTTER (#35532)
+5921d6678 fix(cli): stop OSC 11 bg probe from trapping users in a stray editor (#35441)
+6a72af044 fix(managed-gateway): keep tool availability scans off the Nous token-refresh path
+96643b4a5 fix(file-tools): anchor relative-path resolution to absolute base; report resolved path (#35399)
+0c6e133c0 perf(cli): stop eager MCP discovery from blocking agent-capable startup
+b47cb1bbf feat(kanban): file attachments on tasks (#35395)
+20d073fd0 test: update extract_local_files Windows-path test for new matching behavior
+1b955450e test: use raw docstring in test_run_tool_media_re to silence escape warning
+51d165a8e fix(gateway): support Windows absolute paths in MEDIA tag regex and extract_local_files (#34632)
+45465b0d5 fix(gateway): never auto-pause platforms on transient network/DNS failures (#35387)
+cddb7283d fix(gateway): config.yaml path for WhatsApp/Weixin text-batch delays
+b0ce47daa feat: add text debounce batching for WhatsApp and WeChat platforms
+234ac0093 fix(dashboard): allow insecure WS peers on explicit non-loopback binds (#35386)
+433bffff5 fix(cli): surface oneshot agent exceptions to stderr with rc=1
+9fbde54b5 fix(cli): fail closed on empty oneshot responses
+92ad7cc62 fix(browser): recover from CDP DOM-node serialization crash in browser_console (#35385)
+42bbd221e fix(compressor): strip stale handoff prefix on resume; reconcile #26290+#32787 (#35344)
+56b8dccf2 fix(compressor): treat unanswered user questions as Active Task, not 'None'
+020601d41 fix(compression): drop conflicting 'resume Active Task' directive in summary prefix
+182739fcd test(interrupt): assert no leaked tid instead of no-op block
+bede3cf12 fix(tools): wrap _run_tool cleanup in finally to prevent interrupt state leak
+2b16b756a fix(gateway): recover model on post-interrupt turn; gate fallback status (#35381)
+10dec7c6d fix(kanban): respect mobile safe areas in task detail drawer (#35378)
+ea6eaabd8 perf(read_file): compact line-number gutter — ~14% fewer tokens per read (#35368)
+5f84c9144 fix(file-tools): handle UTF-8 BOM in read_file / write_file / patch (#35278)
+5a1aa9e68 fix(nous_account): add threading lock to prevent TOCTOU race on cache
+44f3e5186 fix(gateway): run adapter config hooks for nested-only platform blocks
+6d2727ef1 fix(discord): bridge explicit allow_from configuration to env var mapping
+0bfe19ba1 fix(gateway): merge nested gateway.platforms configuration block
+61268ff7a feat(cli): add hermes prompt-size diagnostic (#35276)
+cbf851ae1 perf(tui): stop slow/dead MCP servers from freezing TUI startup
+bfc4a2603 fix(tools): point email home-channel error at EMAIL_HOME_ADDRESS
+d3724c0be fix(tools): recognize email addresses as explicit targets in send_message
+622e53437 test(auxiliary): e2e routing assertions for custom-provider aux resolution
+40fcb9658 fix(auxiliary): pass base_url/api_key/api_mode through set_runtime_main for custom providers
+2475244ca fix(update/windows): robustly exclude launcher-shim ancestors from concurrent check (#35257)
+8bd00607d fix(google-workspace): handle Gmail header casing case-insensitively
+6baf0016b fix(run_agent): gate concurrent checkpoint preflight on block_result (fixes #34827)
+e1945ff69 test(state): cover update_session_model overwrite + getattr-guard text path
+794519c6a fix(state): persist mid-session model switch to database
+c9e31a8e4 chore(release): map tuancookiez-hub for #34865 salvage
+296fcdfa5 fix(lsp): handle Windows .cmd shims in LSP process spawn
+460771bf0 fix(lsp): detect Windows wrapper binaries in installer probes
+41decf2c4 test(mcp): import os and pytest in test_mcp_stability
+a29d64e50 fix(mcp): reap stdio MCP grandchildren via process-group signal
+4d7ea3fd3 chore(release): map inchargeautomation-lab author email
+2334228ec fix(update): handle pipx installs + --system fallback in _cmd_update_pip
+bebd4f851 fix(cli): restrict uv-tool-install detection to running interpreter
+1bdb29d93 fix(cli): use `uv tool upgrade` when Hermes is a uv tool install (#29700)
+39f6b6e9d fix(file-tools): make write_file/patch atomic (temp-file + rename) (#35252)
+6a08fd3c3 test(skills): assert restore via synced[copied], not manifest re-read
+8ae0802d5 fix(skills): make _rmtree_writable handle read-only directories, not just files
+83a7d0b60 fix(skills): fix transaction ordering in reset_bundled_skill and handle read-only files in rmtree
+a57cc0008 fix(packaging): include mcp_serve in py-modules so hermes mcp serve works on pip installs
+93e6a05ef feat(model-picker): group multi-endpoint providers under one row (#35227)
+14517ac1f fix(update): export launcher virtualenv to uv
+8e5a6854c fix(kanban): align recompute_ready guard with breaker's configured failure_limit
+6ab71d3bb fix(kanban): prevent infinite retry loop when worker exhausts iteration budget
+c70dca3a8 fix(kanban): rebuild legacy TEXT-PK tables to INTEGER AUTOINCREMENT on open
+16882cfde refactor(tui): simplify base64 clipboard write to a stdin flag
+64998fa93 fix(tui): use base64 encoding for PowerShell clipboard writes to preserve UTF-8
+b4cf114f6 fix(vision): fail fast on non-retryable image download errors (#35221)
+e481b1533 Merge pull request #35216 from kshitijk4poor/fix/agents-nudge-single-delegate
+9d2571c86 fix: surface /agents nudge while delegate_task is in-flight (TUI + CLI)
+bb79bcde6 fix: detect pyproject.toml / __init__.py version drift in hermes doctor (#35142)
+e5765e61f chore(release): map wei.chen.coder@gmail.com -> wenchengxucool
+84ee80eb5 feat: set process title to 'hermes' in ps/top/htop
+17103a1f1 chore: add SeaXen to AUTHOR_MAP for salvaged PR #33278
+e8076c1eb fix(dashboard): allow chat websockets on insecure public bind
+636ff636d fix(agent): strip schema-foreign keys from max-iterations summary request (#34436)
+c1b2d0917 fix(cli): don't treat any container as the Docker image for updates (#35139)
+8738cb92c Merge pull request #34704 from kshitijk4poor/feat/tui-agents-nudge
+5a72e82fd feat(tui): nudge toward /agents dashboard when delegation starts
+7b0915037 test: remove low-value model-catalog mirror tests
+0437137ff security: pin patched Starlette (>=1.0.1) for CVE-2026-48710 BadHost (#35118)
+827ce602d fix(honcho): harden self-hosted setup paths
+aa32edcac fix(setup): write config for image_gen and video_gen in apply_nous_managed_defaults (#35109)
+a7421dc7d fix(session): point no-FTS5 warning at the supported install
+4fa20f9a8 fix(install): ensure the uv-managed Python ships SQLite FTS5
+97ecfa0fc fix(session): extend no-FTS5 degradation to the trigram CJK index
+5ad2b4c6d fix(session): degrade gracefully when SQLite lacks FTS5
+860cf28da docs: clarify compression threshold is derived from the main model's context window (#35099)
+fb0ab2764 fix(agent): register explainer config key + shorten footer prefix
+de6d6023d test(run_agent): align test_dict_tool_call_args with explainer suffix
+59b0ea98c fix(agent): explain abnormal turn endings instead of blank/partial reply
+897f9533e fix: keep CLI context display in sync with preflight token estimate (#35079)
+9d4c81130 fix(gateway): name what the /status token number actually is
+2259c15e4 fix(gateway): clarify status session usage label
+45bc65abb fix(gateway): drop outbound silence-narration messages pre-send
+9dbc3722a test(compression): fix StopIteration in large-rough-growth preflight test
+e38b0b55d fix(compression): avoid repeat preflight compaction from rough estimates
+04de307d6 fix(cli): repaint input area after inline /steer and /model submit (#34839)
+bcc830100 Inspired by Claude Code: /compress here [N] — boundary-aware 'summarize up to here' (#35048)
+54aa4db1d fix(cli): remove Hermes-managed node/npm/npx symlinks on uninstall
+2062a8400 fix(auxiliary): stop capping output with max_tokens by default (#34530) (#34845)
+f9daa4a41 fix(deps): declare setuptools in dev extra for packaging tests (#34851)
+689ef5e23 feat(cli): warn on unsupported pip installs + fix stale update-check cache (#34491) (#34846)
+bb5082571 chore(release): map annguyenNous to AUTHOR_MAP
+9f5afc763 fix(mcp): widen isinstance check to BaseException for CancelledError
+4fd8521e4 test(tui-gateway): isolate completion_queue in poller requeue test
+edfdc7766 fix(cli): resume the selected chat when a bare number follows /resume
+3a2c03061 fix(stt,tts): restore mistralai — 2.4.8 is clean, ban lifted (#34841)
+781604ce4 fix(gateway): unify MEDIA: extraction extension set + close the unknown-ext black hole (#34517) (#34844)
+0dc0c5ea6 chore: add AUTHOR_MAP entry for sweetcornna
+3845d86b9 fix(cron): restore jobs.json emptied by config migration on update
+d473e7c93 fix(cron): exclude jobs.json registry from disk-cleanup pattern
+91b174038 fix(feishu): bound _chat_locks with LRU eviction (#34836)
+8055d0f09 test(ntfy): cover echo-tag filter; tag standalone send path
+9405cdc8d fix(ntfy): prevent echo loop by tagging outgoing messages
+08c0b2241 fix(gateway): scope tool-result MEDIA scan to current turn
+38c4f8c37 test(gateway): update system-unit cwd assertion to HERMES_HOME anchor
+a1cb5fa2c fix(gateway): anchor service WorkingDirectory at HERMES_HOME, not the source checkout
+45b00bb49 fix(packaging): ship hermes_cli subpackages in wheel (#34811)
+8836b3a11 fix(cli): widen Windows .bat wrapper fix to custom-name alias path
+6312dd8c3 fix(cli): create .bat wrapper on Windows instead of POSIX shell script
+30a0d5bc9 chore(release): map zapabob author email
+aa283d1e4 fix(model): isolate custom provider picker credentials
+2fc2280e6 fix(cli): clarify panel clips choices off-screen on short terminals (#34808)
+27a2c4f36 fix(mcp): stop reporting false OAuth success when no token was obtained (#34807)
+1cb850b67 fix(api_server): emit per-turn transcript on run.completed (#34703) (#34804)
+b6ed3913d feat(skills): categorize tap skills from skills.sh.json grouping sidecar
+4de8009ce feat(skills): integrate NVIDIA/skills as a trusted skills hub tap
+1596bb287 fix(dashboard): chat tab works in gated (OAuth) mode (#34793)
+90b3c54de fix: drain thread no longer crashes on fd-less stdout streams (#34789)
+5641ae646 chore(release): add AUTHOR_MAP entries for Bucket-1 docs salvage contributors
+549a69a92 docs(curator): align 'agent-created' definition with actual provenance semantics
+3f0d44af8 docs: replace invalid 'hermes config get <key>' with 'hermes config show'
+eff462674 fix(docs): add baseUrl prefix to SVG image paths in sessions and CLI pages
+175885218 fix(docs): align fallback provider config examples
+119390a2a docs(config): deprecate MESSAGING_CWD guidance
+3625dbb84 docs(security): update redaction skill source
+aef04b2b5 docs(security): fix secret redaction default docs
+a2d3cff53 docs(cli): refine update gateway restart wording
+ee0a9bf7c docs(cli): align hermes update flags
+b922e3ff9 docs(prompt): align precedence docs with system prompt runtime
+053969fd5 Correct URL format for simplex-chat download
+988cf1743 fix(docs): replace channel link with actual playlist URL in quickstart
+03bdeaa87 docs: fix BROWSERBASE_SESSION_TIMEOUT unit (ms → seconds)
+d86710528 docs(google-workspace): fix dead gws CLI link to googleworkspace/cli
+6891e05e7 docs: fix session recap image baseUrl
+067363856 fix(docs): correct GitHub org links in memory-providers.md
+ae9dfa510 docs: fix separate typo; hyphenate built-in trust wording
+7379f1755 fix(gateway): only fire planned-stop watcher for self-targeting markers + fix Windows consume (#34749)
+0563ab065 fix(test): add fal_client.submit stub to surface matrix test
+e46e4bcf4 fix(video_gen): parse duration suffix in success_response
+3183b2e28 fix(video_gen): veo3.1 duration format and 4k resolution
+a4c18f65d feat(video_gen): wire Nous subscription override into hermes tools UX
+b6294ea9f test(video_gen): cover gateway decision matrix gaps and 4xx error path
+d04b3c193 feat(video_gen): route FAL video gen through managed Nous gateway
+5cd067321 ci: harden supply-chain gate jobs against changes-job failure
+6bc309baf ci: ensure required checks always report status
+6928692ce Merge pull request #33773 from dvir-pashut/fix/nix-full-drop-stale-vercel-group
+66265a057 fix(nix): drop stale "vercel" group from #full variant
+984e6cb5b feat(whatsapp): add WhatsApp Business Cloud API adapter
